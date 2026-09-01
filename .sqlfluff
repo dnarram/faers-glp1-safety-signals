@@ -1,0 +1,25 @@
+[sqlfluff]
+dialect = postgres
+max_line_length = 100
+# The SQL here is plain psql-executed DDL/DML with no templating.
+templater = raw
+
+# The curated extract reads every column as `to_jsonb(t) ->> 'name'` so that a
+# column missing from one quarter yields NULL instead of aborting the load. That
+# idiom is inherently unqualified and unaliased, and satisfying these rules would
+# mean naming 100+ expressions without making the SQL any clearer. The rules that
+# catch genuine defects (parsing, keyword casing, line length) stay enabled.
+exclude_rules = references.qualification, aliasing.expression, aliasing.table, layout.select_targets, layout.indent, layout.spacing, layout.operators
+
+[sqlfluff:indentation]
+indented_joins = false
+indented_using_on = true
+
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = upper
+
+[sqlfluff:rules:capitalisation.identifiers]
+extended_capitalisation_policy = lower
+
+[sqlfluff:rules:capitalisation.functions]
+extended_capitalisation_policy = lower

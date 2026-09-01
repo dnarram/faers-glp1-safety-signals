@@ -1,0 +1,185 @@
+# Transformations
+
+Living record of every transformation decision, written as the work happens.
+The *documento explicativo* (apartado 5, max 5 pages) is drafted from this file.
+
+Split of responsibilities:
+
+| Stage | Does | Deliberately does NOT do |
+|---|---|---|
+| `02_load_staging.py` | Loads every column as `text` into `faers_raw`, one quarter at a time | Type anything, drop anything |
+| `03_extract_glp1.sql` | Selects the GLP-1 `primaryid` set, projects columns into `faers_glp1` | Join, denormalise, deduplicate |
+| Power Query | Dedup, anti-join, splits, typing, pivots, merges with `data/external` | — |
+| Power BI model | Star schema, relationships, calendar, DAX | — |
+
+The star schema is built in the model rather than in SQL on purpose: the
+assignment grades *Modelado* on the model, so flattening it in SQL would hide
+the work being assessed.
+
+## 1. Staging (Python)
+
+- **Everything is `text`.** FAERS dates are frequently partial (`20230000`,
+  `20230500`); a typed `COPY` aborts on them. Typing happens in Power Query.
+- **Headers are read per file, not hardcoded.** FAERS changes column layouts
+  between quarters; the loader reports drift instead of silently misaligning.
+- **Ragged lines are padded or truncated** to the header width and counted.
+- **The deleted-cases file has no header.** Its first line is a single space,
+  followed by one case id per line. Read through the normal header path it
+  produced a column called `unnamed`, which made the downstream anti-join match
+  nothing at all — with no error anywhere. It is now read as headerless with a
+  fixed `caseid` column. Regression test: `tests/test_staging.py`.
+
+## 2. Curation (SQL)
+
+- Cases are selected by matching a single GLP-1 pattern (molecule names plus
+  brand names) against **both** `prod_ai` and `drugname`.
+  An earlier version tested each pattern against only its "natural" field —
+  molecules against `prod_ai`, brands against `drugname`. That silently dropped
+  real cases: reporters routinely type `SEMAGLUTIDE 7mg` or
+  `Tirzepatide 7.5 mg SQ weekly` into `drugname` and leave `prod_ai` empty.
+  Measured on 2025q4: **25,223 cases selected instead of 25,232** — 9 lost in a
+  single quarter, compounding across 22. The pattern is now declared once in a
+  CTE so the two checks cannot drift apart.
+- **All drug rows of a selected case are kept**, not only the GLP-1 ones:
+  concomitant medication is needed to reason about interactions.
+- Every column is read as `to_jsonb(t) ->> 'name'` so that a column missing from
+  one quarter yields NULL instead of aborting the load.
+- The curated schema is **append-only and not row-idempotent**. One run per
+  quarter is enforced by `state/*.done`.
+
+## 3. Power Query
+
+### 3.1 Deduplication — on `primaryid`, never on `caseid`
+
+`primaryid` is documented by the FDA as *"a concatenated key of Case ID and Case
+Version Number"* (`ASC_NTS.pdf`). A case revised across quarters therefore has
+**several `primaryid`**, each carrying its own `reac`, `drug` and `outc` rows.
+
+Deduplicating `demo` by `caseid` on max `caseversion` and then relating the fact
+tables by `caseid` would keep the superseded version's reactions in the counts —
+inflating the fact table with no error. So:
+
+1. Group `demo` by `caseid`, keep the row with the highest `caseversion`.
+2. That yields a set of **surviving `primaryid`**.
+3. Every other table is filtered by inner join against that set.
+
+`caseid` is used only for grouping versions and for the deleted-cases anti-join.
+
+> Record here once measured: rows removed by deduplication = _TBD after the full
+> run_. This figure belongs in the documento explicativo.
+
+### 3.2 Anti-join against deleted cases
+
+The FDA publishes withdrawn case ids per quarter. These are removed by anti-join
+on `caseid` (the deleted-cases file carries no `primaryid`).
+
+### 3.3 Combination products: splitting `prod_ai`
+
+`prod_ai` separates the active ingredients of combination products with `\`
+(e.g. `INSULIN GLARGINE\LIXISENATIDE` for Soliqua). Split by `\` so that the
+GLP-1 component is matched on its own.
+
+### 3.4 Principal molecule per case
+
+A case has many drugs and many reactions; joining both explodes the counts (a
+fan trap). To keep `dim_farmaco` a clean one-to-many, exactly one molecule is
+chosen per case:
+
+> Among `drug` rows with `role_cod = 'PS'` whose `prod_ai` or `drugname` matches
+> the GLP-1 pattern, take the one with the **lowest `drug_seq`**. If none is PS,
+> apply the same rule over `SS`.
+
+The tie-break on `drug_seq` matters: a case can carry several PS drugs, and
+without a deterministic rule two refreshes could assign different molecules to
+the same case. The case keeps its original `role_cod` as a switchable dimension.
+
+**Limitation:** a case reporting two GLP-1 agonists is attributed to one of
+them. This is a reporting-level simplification, stated here because it affects
+how per-molecule counts should be read.
+
+### 3.5 Partial dates
+
+`fda_dt` is the calendar key: it has no nulls, whereas `event_dt` is ~59% null.
+Partial values (`YYYY0000`, `YYYYMM00`) are resolved to the first day of the
+known period and flagged, so the imputation is visible rather than silent.
+
+### 3.6 Age normalisation
+
+`age` is meaningless without `age_cod`. Ages are converted to years using
+`data/external/age_units.csv` (DEC/YR/MON/WK/DY/HR), then banded.
+
+### 3.7 Pivoting outcomes
+
+`outc` is one row per outcome code per case. It is pivoted to one column per
+code (DE, LT, HO, DS, CA, RI, OT) so a case becomes a single row with boolean
+flags — this is the "columnas dinámicas" requirement, and it makes the
+seriousness measures straightforward.
+
+### 3.8 Merges with `data/external`
+
+Four lookups and one annotation table are merged in: `outcome_codes.csv`,
+`role_codes.csv`, `age_units.csv`, `report_source_codes.csv`,
+`reaction_category_map.csv`, plus `regulatory_milestones.csv` as the overlay on
+the temporal page. This is the **second data origin** the assignment rewards.
+
+## 4. Provenance and limitations
+
+- **Code lookups are not invented.** `outcome_codes.csv`, `role_codes.csv`,
+  `age_units.csv` and `report_source_codes.csv` are transcribed from the FDA's
+  own `ASC_NTS.pdf`, shipped inside every quarterly extract.
+- **Regulatory dates are sourced, from one defined field.** Every row of
+  `regulatory_milestones.csv` carries a `source_url` to its Drugs@FDA
+  application page. The date is always the same field:
+
+  > openFDA `drug/drugsfda` API → the `ORIG-1` submission with
+  > `submission_status = AP` → field **`submission_status_date`** (the FDA
+  > action date of record). For supplements, the corresponding `SUPPL` entry.
+
+  Cross-checked against FDA press releases where one exists, and they agree:
+  Zepbound `2023-11-08` vs "For Immediate Release: November 08, 2023"; Wegovy's
+  cardiovascular indication `2024-03-08` vs "March 08, 2024". An earlier attempt
+  to read the dates by scraping the approval-letter PDFs produced
+  `November 6, 2023` for Zepbound — an extraction artefact, not a second FDA
+  source, which is why the structured field is used instead of the PDFs.
+  - *Still to add, deliberately absent until verified:* EMA authorisation dates,
+    and the 2025 NAION labelling change. No verifiable URL, no row.
+- **`reaction_category_map.csv` is NOT MedDRA.** It is a hand-built clinical
+  grouping over the most frequent preferred terms. MedDRA's hierarchy is
+  licensed and cannot be redistributed here, so no MedDRA level is reproduced
+  and that terminology is not used. Consequence: the groupings are our editorial
+  judgement and are not comparable with published MedDRA-based analyses.
+
+  It carries **two levels**, because 17 categories make an unreadable legend but
+  a useful detail axis:
+  - `category` — 8 values, used in legends and on the executive page
+  - `category_detail` — the 17 original values, used on the detail page and in
+    drillthrough
+
+  The 8 keep every clinically interesting signal as its own slice and collapse
+  only the background: `Gastrointestinal`, `Gastrointestinal motility`,
+  `Pancreatobiliary`, `Thyroid`, `Ophthalmic`, `Neuropsychiatric`,
+  `Systemic and other`, `Product use and administration`.
+
+  **Two groupings are deliberate editorial choices and should be defended as
+  such.** `Gastrointestinal motility` is split out from `Gastrointestinal`
+  because gastroparesis, ileus, intestinal obstruction and aspiration are the
+  mechanism-specific signal under active regulatory scrutiny, whereas nausea and
+  diarrhoea are the expected, labelled effects — merging them would bury the
+  signal in the noise. `Ophthalmic` is kept separate, rather than folded into a
+  general bucket, because it isolates the NAION terms (optic ischaemic
+  neuropathy and related), a signal that only emerged recently.
+
+- **`is_signal_of_interest` is our own selection.** The flag marks the terms this
+  study treats as GLP-1 safety signals, chosen from the published literature and
+  regulatory attention around these molecules. It is **not** an FDA designation,
+  not a regulatory classification, and carries no official status — it is an
+  analytical convenience for filtering the report, and any conclusion drawn from
+  it is ours, not the agency's.
+- **Window edge effect.** The 2021q1–2026q2 window truncates case versions at
+  both ends: a case whose latest version lands in 2026q3 appears here in a
+  superseded version, and one opened before 2021q1 arrives incomplete.
+  Unavoidable given a fixed window; noted so the counts at the extremes are read
+  with that in mind.
+- **FAERS counts reports, not patients, and is not denominated.** Report volume
+  tracks prescribing and media attention as much as risk. No incidence or causal
+  claim can be made from these data — only relative reporting patterns.

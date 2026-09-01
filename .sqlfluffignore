@@ -1,0 +1,3 @@
+# 04_export_curated.sql is a psql script, not SQL: it is built from \copy
+# meta-commands, which sqlfluff cannot parse. 03_extract_glp1.sql stays linted.
+sql/04_export_curated.sql

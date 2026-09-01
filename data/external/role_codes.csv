@@ -1,0 +1,6 @@
+role_cod,role_en,role_es,is_suspect
+PS,Primary Suspect Drug,Sospechoso principal,TRUE
+SS,Secondary Suspect Drug,Sospechoso secundario,TRUE
+C,Concomitant,Concomitante,FALSE
+I,Interacting,Interacción,FALSE
+DN,Drug Not Administered,No administrado,FALSE

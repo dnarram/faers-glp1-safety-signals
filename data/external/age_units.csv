@@ -1,0 +1,7 @@
+age_cod,unit_en,unit_es,years_factor
+DEC,Decade,Década,10
+YR,Year,Año,1
+MON,Month,Mes,0.0833333333
+WK,Week,Semana,0.0191780822
+DY,Day,Día,0.0027378508
+HR,Hour,Hora,0.0001140771

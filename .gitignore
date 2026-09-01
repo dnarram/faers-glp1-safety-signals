@@ -1,0 +1,46 @@
+# --- Data -------------------------------------------------------------------
+# Raw FAERS extracts run to hundreds of MB per quarter and are never versioned.
+# The download manifest is the one exception: it is the provenance evidence the
+# assignment asks for ("indicación de la URL/API de origen").
+#
+# Note the trailing /* : git does not descend into an excluded *directory*, so
+# `data/raw/` followed by a negation would silently keep the manifest ignored.
+data/raw/*
+!data/raw/_download_manifest.csv
+
+data/curated/
+
+# data/external/ is deliberately NOT ignored: small, hand-curated enrichment
+# files that are a second data origin for the report.
+
+# --- Deliverables -----------------------------------------------------------
+deliverables/
+*.pbix
+
+# --- Runtime ----------------------------------------------------------------
+logs/
+state/
+*.zip
+
+# --- Secrets ----------------------------------------------------------------
+.env
+.env.*
+!.env.example
+
+# --- Python -----------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# --- OS / editor ------------------------------------------------------------
+.DS_Store
+.idea/
+.vscode/
+*.swp

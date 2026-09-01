@@ -1,0 +1,8 @@
+outc_cod,outcome_en,outcome_es,is_serious,severity_rank
+DE,Death,Muerte,TRUE,1
+LT,Life-Threatening,Amenaza para la vida,TRUE,2
+HO,Hospitalization - Initial or Prolonged,Hospitalización inicial o prolongada,TRUE,3
+DS,Disability,Discapacidad,TRUE,4
+CA,Congenital Anomaly,Anomalía congénita,TRUE,5
+RI,Required Intervention to Prevent Permanent Impairment/Damage,Intervención requerida para evitar daño permanente,TRUE,6
+OT,Other Serious (Important Medical Event),Otro acontecimiento médico importante,TRUE,7

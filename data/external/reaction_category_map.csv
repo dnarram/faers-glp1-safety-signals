@@ -1,0 +1,94 @@
+pt,category_en,category_es,category_detail_en,category_detail_es,is_signal_of_interest
+Nausea,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE
+Vomiting,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE
+Diarrhoea,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE
+Constipation,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE
+Abdominal pain,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE
+Abdominal pain upper,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE
+Abdominal discomfort,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE
+Abdominal distension,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE
+Dyspepsia,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE
+Eructation,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE
+Flatulence,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE
+Gastrointestinal disorder,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE
+Gastrooesophageal reflux disease,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE
+Impaired gastric emptying,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE
+Gastroparesis,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE
+Ileus,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE
+Ileus paralytic,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE
+Intestinal obstruction,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE
+Aspiration,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE
+Pulmonary aspiration,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE
+Pancreatitis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE
+Pancreatitis acute,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE
+Pancreatitis necrotising,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE
+Cholelithiasis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE
+Cholecystitis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE
+Cholecystitis acute,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE
+Cholecystitis chronic,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE
+Cholecystitis infective,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE
+Thyroid cancer,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE
+Medullary thyroid cancer,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE
+Thyroid mass,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE
+Thyroid neoplasm,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE
+Thyroid disorder,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE
+Optic ischaemic neuropathy,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE
+Optic neuritis,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE
+Optic disc oedema,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE
+Optic nerve disorder,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE
+Retinopathy,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE
+Visual impairment,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,FALSE
+Vision blurred,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,FALSE
+Suicidal ideation,Neuropsychiatric,Neuropsiquiátrica,Psychiatric,Psiquiátrica,TRUE
+Depression,Neuropsychiatric,Neuropsiquiátrica,Psychiatric,Psiquiátrica,TRUE
+Depressed mood,Neuropsychiatric,Neuropsiquiátrica,Psychiatric,Psiquiátrica,TRUE
+Anxiety,Neuropsychiatric,Neuropsiquiátrica,Psychiatric,Psiquiátrica,FALSE
+Insomnia,Neuropsychiatric,Neuropsiquiátrica,Psychiatric,Psiquiátrica,FALSE
+Decreased appetite,Systemic and other,Sistémica y otras,Metabolic and nutritional,Metabólica y nutricional,FALSE
+Hunger,Systemic and other,Sistémica y otras,Metabolic and nutritional,Metabólica y nutricional,FALSE
+Weight decreased,Systemic and other,Sistémica y otras,Metabolic and nutritional,Metabólica y nutricional,FALSE
+Weight increased,Systemic and other,Sistémica y otras,Metabolic and nutritional,Metabólica y nutricional,FALSE
+Dehydration,Systemic and other,Sistémica y otras,Metabolic and nutritional,Metabólica y nutricional,FALSE
+Blood glucose increased,Systemic and other,Sistémica y otras,Metabolic and nutritional,Metabólica y nutricional,FALSE
+Hypoglycaemia,Systemic and other,Sistémica y otras,Metabolic and nutritional,Metabólica y nutricional,TRUE
+Acute kidney injury,Systemic and other,Sistémica y otras,Renal,Renal,TRUE
+Injection site pain,Product use and administration,Uso y administración del producto,Injection site reaction,Reacción en el lugar de inyección,FALSE
+Injection site erythema,Product use and administration,Uso y administración del producto,Injection site reaction,Reacción en el lugar de inyección,FALSE
+Injection site haemorrhage,Product use and administration,Uso y administración del producto,Injection site reaction,Reacción en el lugar de inyección,FALSE
+Injection site bruising,Product use and administration,Uso y administración del producto,Injection site reaction,Reacción en el lugar de inyección,FALSE
+Injection site pruritus,Product use and administration,Uso y administración del producto,Injection site reaction,Reacción en el lugar de inyección,FALSE
+Injection site reaction,Product use and administration,Uso y administración del producto,Injection site reaction,Reacción en el lugar de inyección,FALSE
+Injection site mass,Product use and administration,Uso y administración del producto,Injection site reaction,Reacción en el lugar de inyección,FALSE
+Injection site swelling,Product use and administration,Uso y administración del producto,Injection site reaction,Reacción en el lugar de inyección,FALSE
+Injection site rash,Product use and administration,Uso y administración del producto,Injection site reaction,Reacción en el lugar de inyección,FALSE
+Incorrect dose administered,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE
+Extra dose administered,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE
+Off label use,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE
+Product dose omission issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE
+Accidental underdose,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE
+Accidental overdose,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE
+Inappropriate schedule of product administration,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE
+Wrong technique in product usage process,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE
+Product use in unapproved indication,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE
+Drug ineffective,Product use and administration,Uso y administración del producto,Product effectiveness,Eficacia del producto,FALSE
+Therapeutic response changed,Product use and administration,Uso y administración del producto,Product effectiveness,Eficacia del producto,FALSE
+Condition aggravated,Product use and administration,Uso y administración del producto,Product effectiveness,Eficacia del producto,FALSE
+Headache,Neuropsychiatric,Neuropsiquiátrica,Neurological,Neurológica,FALSE
+Dizziness,Neuropsychiatric,Neuropsiquiátrica,Neurological,Neurológica,FALSE
+Fatigue,Systemic and other,Sistémica y otras,General and systemic,General y sistémica,FALSE
+Asthenia,Systemic and other,Sistémica y otras,General and systemic,General y sistémica,FALSE
+Malaise,Systemic and other,Sistémica y otras,General and systemic,General y sistémica,FALSE
+Illness,Systemic and other,Sistémica y otras,General and systemic,General y sistémica,FALSE
+Pain,Systemic and other,Sistémica y otras,General and systemic,General y sistémica,FALSE
+Feeling abnormal,Systemic and other,Sistémica y otras,General and systemic,General y sistémica,FALSE
+Fall,Systemic and other,Sistémica y otras,General and systemic,General y sistémica,FALSE
+Alopecia,Systemic and other,Sistémica y otras,Dermatological,Dermatológica,FALSE
+Rash,Systemic and other,Sistémica y otras,Dermatological,Dermatológica,FALSE
+Pruritus,Systemic and other,Sistémica y otras,Dermatological,Dermatológica,FALSE
+Hypersensitivity,Systemic and other,Sistémica y otras,Dermatological,Dermatológica,FALSE
+Arthralgia,Systemic and other,Sistémica y otras,Musculoskeletal,Musculoesquelética,FALSE
+Back pain,Systemic and other,Sistémica y otras,Musculoskeletal,Musculoesquelética,FALSE
+Dyspnoea,Systemic and other,Sistémica y otras,Cardiorespiratory,Cardiorrespiratoria,FALSE
+Cough,Systemic and other,Sistémica y otras,Cardiorespiratory,Cardiorrespiratoria,FALSE
+Nasopharyngitis,Systemic and other,Sistémica y otras,Infections,Infecciones,FALSE
+Urinary tract infection,Systemic and other,Sistémica y otras,Infections,Infecciones,FALSE

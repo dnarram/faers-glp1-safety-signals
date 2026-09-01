@@ -1,0 +1,64 @@
+# Run on every commit:  pre-commit install
+# Run over everything:  pre-commit run --all-files
+#
+# Language of this project is Python + PostgreSQL SQL + one bash driver, so the
+# hook set covers all three.
+
+repos:
+  # --- housekeeping ---------------------------------------------------------
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: mixed-line-ending
+      # FAERS extracts are hundreds of MB; this is the backstop if .gitignore
+      # is ever edited carelessly.
+      - id: check-added-large-files
+        args: [--maxkb=5120]
+      - id: detect-private-key
+
+  # --- Python: format + lint ------------------------------------------------
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.5
+    hooks:
+      - id: ruff-format
+      - id: ruff
+        args: [--fix]
+
+  # --- Python: types --------------------------------------------------------
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v2.3.1
+    hooks:
+      - id: mypy
+        # mypy runs in its own isolated venv, so project deps must be declared
+        # here or psycopg imports resolve to Any.
+        additional_dependencies: [psycopg]
+        args: [--ignore-missing-imports]
+        # Pipeline code only. Tests are deliberately exempt from annotation
+        # requirements (see pyproject), and pre-commit passes bare paths, so a
+        # module-pattern override in pyproject would not reach them.
+        files: ^(src|scripts)/
+
+  # --- SQL ------------------------------------------------------------------
+  - repo: https://github.com/sqlfluff/sqlfluff
+    rev: 4.3.0
+    hooks:
+      - id: sqlfluff-lint
+        # Dialect comes from .sqlfluff (postgres).
+        files: \.sql$
+
+  # --- Bash -----------------------------------------------------------------
+  - repo: https://github.com/shellcheck-py/shellcheck-py
+    rev: v0.11.0.1-1
+    hooks:
+      - id: shellcheck
+
+  # --- Secrets --------------------------------------------------------------
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.0
+    hooks:
+      - id: gitleaks
