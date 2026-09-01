@@ -65,8 +65,28 @@ inflating the fact table with no error. So:
 
 `caseid` is used only for grouping versions and for the deleted-cases anti-join.
 
-> Record here once measured: rows removed by deduplication = _TBD after the full
-> run_. This figure belongs in the documento explicativo.
+**Measured over the full 2021q1–2026q2 window:**
+
+| Step | Rows |
+|---|---|
+| 1. `demo` rows loaded across 22 quarters | 351,600 |
+| 2. Distinct `primaryid` | 351,596 |
+| 3. Surviving after dedup (max `caseversion` per `caseid`) | 322,358 |
+| 4. **Removed by deduplication** | **29,238** (8.3%) |
+| 5. Of the survivors, also in `deleted_cases` | 414 |
+| 6. **Final analysable cases** | **321,944** |
+
+Two points worth stating in the documento explicativo:
+
+- Step 4 is the figure that shows why deduplication is not optional: 29,238
+  superseded case versions, each carrying its own reactions, would otherwise be
+  counted alongside the version that replaced them.
+- Steps 1→2 differ by 4 rows: `primaryid` 251404501, 251414261, 251414731 and
+  251448321 each appear in **both** 2025q1 and 2025q2. That is the FDA
+  republishing an unchanged case version in consecutive quarters, not a pipeline
+  duplication — the coverage-by-quarter profile grows smoothly with no doubled
+  quarter. Power Query still takes the `primaryid` set as distinct, so they
+  collapse.
 
 ### 3.2 Anti-join against deleted cases
 

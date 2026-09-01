@@ -92,3 +92,6 @@ Dyspnoea,Systemic and other,Sistémica y otras,Cardiorespiratory,Cardiorrespirat
 Cough,Systemic and other,Sistémica y otras,Cardiorespiratory,Cardiorrespiratoria,FALSE
 Nasopharyngitis,Systemic and other,Sistémica y otras,Infections,Infecciones,FALSE
 Urinary tract infection,Systemic and other,Sistémica y otras,Infections,Infecciones,FALSE
+Glycosylated haemoglobin increased,Systemic and other,Sistémica y otras,Metabolic and nutritional,Metabólica y nutricional,FALSE
+Blood glucose decreased,Systemic and other,Sistémica y otras,Metabolic and nutritional,Metabólica y nutricional,FALSE
+Device leakage,Product use and administration,Uso y administración del producto,Device issue,Problema del dispositivo,FALSE
