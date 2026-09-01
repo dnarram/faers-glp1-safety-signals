@@ -95,6 +95,13 @@ def test_manifest_retry_updates_in_place_without_duplicating(tmp_path):
     assert rows[0]["status"] == "ok"
 
 
+def test_manifest_uses_lf_line_endings(tmp_path):
+    """csv defaults to CRLF; this file is committed, so CRLF causes churn."""
+    update_manifest(tmp_path, [_row("2021q1")])
+    raw = (tmp_path / "_download_manifest.csv").read_bytes()
+    assert b"\r\n" not in raw
+
+
 # --- frozen CLI contract -----------------------------------------------------
 
 

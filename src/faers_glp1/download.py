@@ -82,7 +82,10 @@ def update_manifest(out_dir: Path, rows: Iterable[Mapping[str, object]]) -> Path
         merged[str(row["quarter"])] = dict(row)
 
     with manifest_path.open("w", newline="", encoding="utf-8") as handle:
-        writer = csv.DictWriter(handle, fieldnames=MANIFEST_FIELDS)
+        # csv defaults to \r\n. This file is committed, so CRLF would leave the
+        # working tree dirty after every run once the line-ending hook
+        # normalises it back to LF.
+        writer = csv.DictWriter(handle, fieldnames=MANIFEST_FIELDS, lineterminator="\n")
         writer.writeheader()
         for quarter in sorted(merged):
             writer.writerow(merged[quarter])
