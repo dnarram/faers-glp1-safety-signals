@@ -17,6 +17,14 @@ data/curated/
 deliverables/
 *.pbix
 
+# --- Personal runbooks ------------------------------------------------------
+# Step-by-step operating notes for the Power BI phase. Kept in the project
+# folder for convenience, never published: they carry the deliverable filename,
+# local paths and a first-person tone that do not belong in a public repo. The
+# reproducibility evidence they contain -- the verification gates and their
+# correspondence with the SQL figures -- lives in docs/transformations.md.
+runbooks/
+
 # --- Runtime ----------------------------------------------------------------
 logs/
 state/

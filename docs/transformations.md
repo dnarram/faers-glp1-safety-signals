@@ -105,17 +105,41 @@ A case has many drugs and many reactions; joining both explodes the counts (a
 fan trap). To keep `dim_farmaco` a clean one-to-many, exactly one molecule is
 chosen per case:
 
-> Among `drug` rows with `role_cod = 'PS'` whose `prod_ai` or `drugname` matches
-> the GLP-1 pattern, take the one with the **lowest `drug_seq`**. If none is PS,
-> apply the same rule over `SS`.
+> Among the `drug` rows of a case whose `prod_ai` or `drugname` matches the GLP-1
+> pattern, take the first by: `role_cod` tier (**PS**, then **SS**, then any
+> remaining role), then **lowest `drug_seq`**, then `drugname` alphabetically.
 
 The tie-break on `drug_seq` matters: a case can carry several PS drugs, and
 without a deterministic rule two refreshes could assign different molecules to
 the same case. The case keeps its original `role_cod` as a switchable dimension.
 
-**Limitation:** a case reporting two GLP-1 agonists is attributed to one of
-them. This is a reporting-level simplification, stated here because it affects
-how per-molecule counts should be read.
+**Three tiers, not two.** Stopping at PS and SS leaves **43,988 cases (12.5%)**
+with no molecule at all, because the GLP-1 was only ever reported as concomitant,
+interacting or not administered:
+
+| | Cases |
+|---|---|
+| GLP-1 as PS or SS | 307,608 |
+| **GLP-1 only as C / I / DN** | **43,988 (12.5%)** |
+| Any role — every case resolves | 351,596 |
+
+Those 43,988 would otherwise surface as a blank slice in every `dim_farmaco`
+legend. The third tier resolves them; filtering `role_cod` to PS/SS restores
+strict attribution in one slicer.
+
+**Limitations:** a case reporting two GLP-1 agonists is attributed to one of
+them; and for the 12.5% resolved by the third tier the drug was *not* reported as
+suspect, so those cases belong outside any attribution claim — they evidence
+exposure, not suspicion.
+
+Combination products still carry the backslash at this point —
+`INSULIN GLARGINE\LIXISENATIDE` (Soliqua), `INSULIN DEGLUDEC\LIRAGLUTIDE`
+(Xultophy) and `CYANOCOBALAMIN\SEMAGLUTIDE` (compounded semaglutide with B12,
+105 cases) — which is exactly what the `prod_ai` split in §3.3 handles.
+
+If this rule is moved to PostgreSQL for performance (see §3.11), the
+implementation is `sql/05_principal_molecule.sql`, which encodes the same three
+tiers.
 
 ### 3.5 Partial dates
 
@@ -227,6 +251,62 @@ the window edge effect either.
 secondary attribute with an explicit *Unknown* member, and **any analysis by
 reporter occupation is valid only through 2025q4** — a limit that must appear
 visibly in the report itself, not only in this document.
+
+## 3.10 Verification gates for the Power Query build
+
+The transformations above are re-implemented in Power Query against the restored
+database, so each has a figure it must reproduce. These come from SQL; if Power
+Query disagrees, Power Query is wrong.
+
+| Gate | Step | Expected |
+|---|---|---|
+| 1 | After deduplication on `caseid`, keeping max `caseversion` | **322,358** |
+| 2 | After the anti-join against `deleted_cases` | **321,944** |
+
+Gate 2 is gate 1 minus the 414 surviving cases present in the FDA's
+withdrawn-case files. `deleted_cases` holds 114,962 rows over 113,391 distinct
+`caseid`; a left-anti join does not fan out on duplicate right-side keys, so the
+duplication does not affect the result.
+
+Hitting both is itself evidence for the documento explicativo: it shows the
+Power Query model reproduces exactly what the database says rather than
+approximating it.
+
+Two Power Query specifics break these gates silently rather than loudly:
+
+- **Convert `caseversion` to a whole number before sorting.** Every column
+  arrives from PostgreSQL as text, and a text sort places `"10"` before `"9"` —
+  keeping the wrong version of every case that has more than nine.
+- **Pin the sort with `Table.Buffer` before de-duplicating.** The source is a
+  database, so Power Query tries to fold the steps into SQL, where an
+  intermediate `ORDER BY` guarantees nothing and can be reorganised away.
+  `Table.Buffer` forces local evaluation and breaks folding, which is what makes
+  the ordering hold.
+
+## 3.11 Where the principal-molecule rule runs
+
+Resolving one molecule per case groups 1.76M `drug` rows. Power Query does that
+locally; PostgreSQL does the same work in **2.0 seconds** (measured).
+
+The rule starts in Power Query, for the transformation evidence. If a refresh
+exceeds **five minutes** it moves to `sql/05_principal_molecule.sql`, written and
+validated but deliberately **not applied**. Tolerating 20 minutes would be a 600×
+penalty for evidence Power Query already supplies seven other ways —
+deduplication, the anti-join, the `prod_ai` split, age normalisation, partial
+dates, the `outc` pivot and five `data/external` merges — and the origin stays a
+database either way.
+
+## 3.12 Indication is a modelled dimension
+
+`indi` covers **97.2%** of cases and carries what the drug was taken for: type 2
+diabetes (66,718) against weight control (53,181) — the Ozempic/Wegovy split, and
+the cross-dimension axis the report is built on. It is imported. `ther` (42.1%)
+and `rpsr` (3.2%) are not modelled: neither sustains a dimension.
+
+**56% of cases record "Product used for unknown indication"** (180,624). Shown as
+its own category and never filtered away — that more than half of reports do not
+state why the drug was being taken is itself a measure of spontaneous-reporting
+quality, consistent with 69.2% of cases coming from consumers.
 
 ## 4. Provenance and limitations
 

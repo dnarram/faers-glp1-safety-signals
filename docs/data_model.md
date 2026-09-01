@@ -23,12 +23,13 @@ Counting cases from `fact_reaccion` requires `DISTINCTCOUNT`, never `COUNTROWS`;
 | Dimension | Key | Source | Notes |
 |---|---|---|---|
 | `dim_calendario` | `fecha` | built in Power Query | marked as date table; covers 2021-01-01 → 2026-06-30 |
-| `dim_farmaco` | `molecula` | `drug` | one principal molecule per case (see transformations §3.4) |
+| `dim_farmaco` | `molecula` | `drug` | one principal molecule per case, three role tiers so all 351,596 resolve (transformations §3.4) |
 | `dim_reaccion` | `pt` | `reac` + `reaction_category_map.csv` | two levels: `category` (8, for legends) and `category_detail` (17, for the detail page). Own clinical grouping, not MedDRA |
 | `dim_desenlace` | `outc_cod` | `outcome_codes.csv` | FDA-documented codes |
 | `dim_paciente` | `primaryid` | `demo` | sex (~18% null), age band (~30-42% null); both stable across quarters |
 | `dim_notificador` | `rept_cod` | `demo` | **`rept_cod`, 0% null in all 22 quarters** (PER 240,066; EXP 99,365; DIR 11,055; 30DAY 1,009; 5DAY 105). `occp_cod` is a secondary attribute only — 87% null by 2026q2 — with an explicit *Unknown* member |
 | `dim_rol` | `role_cod` | `role_codes.csv` | PS/SS/C/I/DN |
+| `dim_indicacion` | `indi_pt` | `indi` | **97.2% coverage.** Type 2 diabetes vs weight control — the Ozempic/Wegovy axis. 56% is "unknown indication", kept as its own category |
 | `dim_hito_regulatorio` | `milestone_date` | `regulatory_milestones.csv` | overlay on the temporal page |
 
 ## Relationships
@@ -40,8 +41,8 @@ Counting cases from `fact_reaccion` requires `DISTINCTCOUNT`, never `COUNTROWS`;
 
 ## Hidden fields
 
-`rpsr` yields no dimension (covers 3.0% of cases) and `ther` supports no
-time-to-onset page (43.5%). Neither is modelled.
+`rpsr` yields no dimension (3.2% of cases) and `ther` supports no time-to-onset
+page (42.1%). Neither is modelled. `indi`, at 97.2%, is.
 
 Hidden from the field pane: `primaryid`, `caseid`, `caseversion`, `drug_seq`,
 all raw date keys, and the join columns of every lookup — they serve the model,
