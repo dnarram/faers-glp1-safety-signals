@@ -10,8 +10,10 @@ from faers_glp1.staging import (
     build_parser,
     classify,
     collect,
+    find_drift,
     has_header,
     iter_rows,
+    layout_signature,
     quarter_of,
     read_header,
     sanitize,
@@ -157,6 +159,51 @@ def test_collect_groups_by_table(tmp_path):
     files = collect(tmp_path)
 
     assert set(files) == {"demo", "drug", "deleted_cases"}
+
+
+# --- cross-quarter layout drift ----------------------------------------------
+#
+# inventory() compares layouts within one run, and the driver loads one quarter
+# per run, so it can never see a cross-quarter rename. A renamed column is
+# exactly what makes `to_jsonb(t) ->> 'name'` return NULL for every row without
+# raising, so the comparison has to happen against the persisted log instead.
+
+
+def test_layout_signature_is_order_sensitive():
+    assert layout_signature(["a", "b"]) == "a,b"
+    assert layout_signature(["b", "a"]) != layout_signature(["a", "b"])
+
+
+def test_find_drift_silent_when_layout_is_stable():
+    sig = layout_signature(["primaryid", "caseid", "occp_cod"])
+    rows = [("demo", q, sig) for q in ("2025q4", "2026q1", "2026q2")]
+    assert find_drift(rows) == {}
+
+
+def test_find_drift_catches_a_renamed_column():
+    before = layout_signature(["primaryid", "caseid", "occp_cod"])
+    after = layout_signature(["primaryid", "caseid", "occupation_code"])
+    rows = [
+        ("demo", "2025q4", before),
+        ("demo", "2026q1", before),
+        ("demo", "2026q2", after),
+    ]
+    drift = find_drift(rows)
+
+    assert set(drift) == {"demo"}
+    assert drift["demo"][before] == ["2025q4", "2026q1"]
+    assert drift["demo"][after] == ["2026q2"]
+
+
+def test_find_drift_reports_only_the_affected_table():
+    stable = layout_signature(["primaryid", "pt"])
+    rows = [
+        ("reac", "2025q4", stable),
+        ("reac", "2026q1", stable),
+        ("demo", "2025q4", layout_signature(["primaryid", "sex"])),
+        ("demo", "2026q1", layout_signature(["primaryid", "gndr_cod"])),
+    ]
+    assert set(find_drift(rows)) == {"demo"}
 
 
 # --- frozen CLI contract -----------------------------------------------------

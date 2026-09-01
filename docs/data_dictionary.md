@@ -33,6 +33,8 @@ documentation shipped inside every quarterly extract. Every column lands in
 | `role_cod` | Drug role in the event — see `data/external/role_codes.csv` |
 | `pt` | Reported reaction, MedDRA preferred term |
 | `outc_cod` | Outcome code — see `data/external/outcome_codes.csv` |
+| `rept_cod` | Report type. **0% null in all 22 quarters** — PER, EXP, DIR, 30DAY, 5DAY. This is the reporter dimension key |
+| `occp_cod` | Reporter occupation (CN, MD, HP, PH, LW). **Degrades badly: 1.5% null in 2025q2, 87% by 2026q2.** Verified as source data, not a load defect. Secondary attribute only; analysis by occupation is valid through 2025q4 |
 | `src_quarter` | Added by the loader: which quarterly extract the row came from |
 
 ## Code tables
@@ -43,6 +45,20 @@ All four are in `data/external/`, transcribed from `ASC_NTS.pdf`:
 - `role_codes.csv` — PS, SS, C, I, DN
 - `age_units.csv` — DEC, YR, MON, WK, DY, HR (with conversion factor to years)
 - `report_source_codes.csv` — FGN, SDY, LIT, CSM, HP, UF, CR, DT, OTH
+
+### Field coverage, measured over the deduplicated set
+
+| Field | Null | Note |
+|---|---|---|
+| `fda_dt` | 0% | calendar key |
+| `rept_cod` | 0% | reporter dimension key |
+| `occr_country` | 3-8% | rising slowly |
+| `sex` | ~18% | stable |
+| `age` | 30-42% | needs `age_cod` to be meaningful |
+| `occp_cod` | 1.5% → 87% | unusable from 2026q1 |
+
+Table coverage by case: `reac`/`drug` 100%, `indi` 97%, `ther` 43.5%,
+`outc` 31.7% (serious outcomes only, by design), `rpsr` 3.0%.
 
 `reaction_category_map.csv` is different in kind: it is our own clinical
 grouping of preferred terms, **not** a MedDRA hierarchy. See

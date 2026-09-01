@@ -16,7 +16,7 @@ import csv
 import os
 import re
 from collections import defaultdict
-from collections.abc import Iterator
+from collections.abc import Iterable, Iterator
 from pathlib import Path
 from typing import Any
 
@@ -36,6 +36,7 @@ TABLE_PREFIXES = {
 }
 
 DELETED_TABLE = "deleted_cases"
+LAYOUT_LOG = "_layout_log"
 
 # The quarterly "deleted cases" file is the one extract with no header row: its
 # first line is a single space, followed by one case id per line. Feeding it
@@ -111,6 +112,27 @@ def iter_rows(
             yield [value.strip() or None for value in fields]
 
 
+def layout_signature(header: list[str]) -> str:
+    """Stable text form of a table's column layout, for cross-quarter comparison."""
+    return ",".join(header)
+
+
+def find_drift(rows: Iterable[tuple[str, str, str]]) -> dict[str, dict[str, list[str]]]:
+    """Tables whose layout is not identical across quarters.
+
+    `rows` are (table_name, src_quarter, signature). Returns only the tables with
+    more than one distinct signature, mapping signature -> quarters that used it.
+    """
+    by_table: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
+    for table, quarter, signature in rows:
+        by_table[table][signature].append(quarter)
+    return {
+        table: {sig: sorted(qs) for sig, qs in sigs.items()}
+        for table, sigs in by_table.items()
+        if len(sigs) > 1
+    }
+
+
 def collect(src: Path) -> dict[str, list[Path]]:
     files: dict[str, list[Path]] = defaultdict(list)
     for path in sorted(src.rglob("*.txt")):
@@ -159,7 +181,9 @@ def inventory(files: dict[str, list[Path]]) -> dict[str, list[str]]:
                 span = f"{quarters[0]}..{quarters[-1]}" if len(quarters) > 1 else quarters[0]
                 print(f"    [{len(layout)} cols] {span}")
         else:
-            print("  layout: stable across all quarters")
+            # One quarter per run, so this only ever compares files within
+            # this run. Cross-quarter drift is caught by the layout log.
+            print("  layout: single layout in this run")
 
     print(f"\nTOTAL rows across all tables: {grand_total:,}")
     return union
@@ -174,6 +198,17 @@ def load(files: dict[str, list[Path]], union: dict[str, list[str]], schema: str,
     with psycopg.connect(dsn) as conn:
         with conn.cursor() as cur:
             cur.execute(f'CREATE SCHEMA IF NOT EXISTS "{schema}"')
+
+            # Survives the per-table DROP below, because it is not one of the
+            # FAERS tables. This is what makes cross-quarter drift detectable:
+            # the driver loads one quarter per run, so inventory() only ever
+            # sees a single layout and can never flag a rename on its own.
+            cur.execute(
+                f'CREATE TABLE IF NOT EXISTS "{schema}"."{LAYOUT_LOG}" ('
+                " table_name text not null, src_quarter text not null,"
+                " signature text not null, loaded_at timestamptz default now(),"
+                " PRIMARY KEY (table_name, src_quarter))"
+            )
 
             for table, paths in sorted(files.items()):
                 columns = union[table]
@@ -200,13 +235,44 @@ def load(files: dict[str, list[Path]], union: dict[str, list[str]], schema: str,
                     loaded += stats["rows"]
                     print(f"  {table} <- {path.name} ({stats['rows']:,})")
 
+                    cur.execute(
+                        f'INSERT INTO "{schema}"."{LAYOUT_LOG}"'
+                        " (table_name, src_quarter, signature) VALUES (%s, %s, %s)"
+                        " ON CONFLICT (table_name, src_quarter)"
+                        " DO UPDATE SET signature = excluded.signature,"
+                        " loaded_at = now()",
+                        (table, quarter, layout_signature(header)),
+                    )
+
                 if "primaryid" in columns:
                     cur.execute(f'CREATE INDEX ON "{schema}"."{table}" ("primaryid")')
                 if "caseid" in columns:
                     cur.execute(f'CREATE INDEX ON "{schema}"."{table}" ("caseid")')
                 print(f"{table}: {loaded:,} rows loaded")
+
+            report_drift(cur, schema)
         conn.commit()
     print("\nStaging load complete.")
+
+
+def report_drift(cur: Any, schema: str) -> dict[str, dict[str, list[str]]]:
+    """Compare every quarter loaded so far and print any layout that changed."""
+    cur.execute(f'SELECT table_name, src_quarter, signature FROM "{schema}"."{LAYOUT_LOG}"')
+    drift = find_drift(cur.fetchall())
+    if not drift:
+        print("\nLayout check: identical across every quarter loaded so far.")
+        return drift
+    print("\n*** LAYOUT DRIFT ACROSS QUARTERS ***")
+    for table, signatures in sorted(drift.items()):
+        print(f"  {table}:")
+        shared = set.intersection(*(set(sig.split(",")) for sig in signatures))
+        for signature, quarters in signatures.items():
+            span = f"{quarters[0]}..{quarters[-1]}" if len(quarters) > 1 else quarters[0]
+            unique = [col for col in signature.split(",") if col not in shared]
+            detail = f"  only here: {', '.join(unique)}" if unique else ""
+            print(f"    [{len(signature.split(','))} cols] {span}{detail}")
+        print("    A renamed column yields silent NULLs downstream. Check before use.")
+    return drift
 
 
 def build_parser() -> argparse.ArgumentParser:

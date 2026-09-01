@@ -101,8 +101,14 @@ psql -d faers -f faers_glp1.sql
 ```
 
 The curated tables are also exported to `data/curated/*.csv`
-(`sql/04_export_curated.sql`), since the assignment asks for the data files
-alongside the report.
+(`sql/04_export_curated.sql`).
+
+**What to submit.** The CSVs total ~350 MB and the dump ~380 MB, which will not
+fit in a Classroom upload. The assignment allows citing the source URL when the
+files cannot be attached, so submit instead: `data/raw/_download_manifest.csv`
+(all 22 quarters with the exact URL each came from), the FAERS source URL above,
+and a link to this repository. That is stronger provenance than a detached CSV,
+because it demonstrates the result is reproducible.
 
 **Troubleshooting:** if Power BI's PostgreSQL connector asks you to install a
 provider, that is Npgsql. Recent Power BI Desktop builds bundle it.

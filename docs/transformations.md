@@ -142,6 +142,92 @@ Four lookups and one annotation table are merged in: `outcome_codes.csv`,
 `reaction_category_map.csv`, plus `regulatory_milestones.csv` as the overlay on
 the temporal page. This is the **second data origin** the assignment rewards.
 
+## 3.9 Scope decisions taken from the loaded data
+
+Three properties of the 321,944 analysable cases shape what the report may claim.
+
+### The most frequent term is not an adverse reaction
+
+`Incorrect dose administered` (35,360 cases) outranks `Nausea` (35,048), and
+`Injection site pain` is third. By case:
+
+| Case contains | Cases | Share |
+|---|---|---|
+| Clinical terms only | 184,366 | 57.2% |
+| **Product use / administration only** | **74,242** | **23.0%** |
+| Both | 63,750 | 19.8% |
+
+Nearly one case in four reports **no clinical reaction at all** — only dosing
+errors or device problems. In a self-injected drug class, with compounded
+semaglutide in the background, that is a safety finding in itself, not data
+noise.
+
+**Decision:** the clinical analysis excludes
+`category = 'Product use and administration'` by default, applied as a
+**page-level hidden filter** on the analysis pages. The excluded 23.0% is *not*
+buried in a methods note: it gets its own visual on the executive summary and is
+discussed as a finding.
+
+### Seriousness needs a declared denominator
+
+`outc` only has rows when a serious outcome exists. Absence means "no serious
+outcome recorded", not "mild".
+
+**Convention adopted:** `serious cases / all cases` — the usual one in FAERS
+literature. The alternative (`serious / cases present in outc`) would restrict
+the denominator and declare the rest unknown; it is named here so the reader
+knows a choice was made rather than assumed.
+
+**Coverage does not trend.** Per quarter, on the deduplicated set, it oscillates
+between 19.3% and 36.7% with no direction (2021q1 27.6%, 2026q2 29.5%). An
+earlier reading suggested a fall from 50% to 31.7%; that compared undeduplicated
+2025q4 coverage against an all-versions figure for the whole window, which are
+different quantities. **There is no decline to explain**, and no causal story
+should be written for one.
+
+**Who reports determines the rate.** Cross-sectionally the difference is large:
+
+| `occp_cod` | Cases | % of total | With an outcome code |
+|---|---|---|---|
+| CN consumer | 223,135 | 69.2% | **22.3%** |
+| (null) | 45,910 | 14.2% | 27.1% |
+| MD physician | 24,899 | 7.7% | **68.9%** |
+| HP health professional | 17,914 | 5.6% | 54.0% |
+| PH pharmacist | 8,544 | 2.7% | 68.8% |
+| LW lawyer | 1,956 | 0.6% | **99.0%** |
+
+A physician report is three times more likely to carry an outcome code than a
+consumer report, and 69.2% of cases come from consumers — so the headline
+seriousness rate is driven by **who reports**, not by the drug. `LW` at 99.0% is
+pure selection effect: litigation-sourced reports are almost all serious-outcome,
+and must not be read as a risk signal.
+
+That said, the mix does **not** explain the quarter-to-quarter variation: the
+Pearson correlation between consumer share and outcome coverage across the 22
+quarters is **-0.071**, i.e. none. The cross-sectional effect is real; the
+temporal one is not.
+
+### `occp_cod` collapses in 2026 — analysis by occupation stops at 2025q4
+
+| Quarter | `occp_cod` null | `rept_cod` null |
+|---|---|---|
+| 2025q2 | 1.5% | 0.0% |
+| 2025q4 | 3.6% | 0.0% |
+| 2026q1 | **24.1%** | 0.0% |
+| 2026q2 | **87.0%** | 0.0% |
+
+Verified as **source data, not a pipeline defect**: the column is present and
+correctly named in 2026q2 staging; the same sparsity holds across all of FAERS
+(117,782 of 422,459 rows), not just GLP-1 cases; `sex`, `age`, `occr_country`
+and `rept_cod` show no 2026 cliff; and the initial-report share is flat (~87%,
+mean case version 1.2-1.35) in both recent and settled quarters, so it is not
+the window edge effect either.
+
+**Consequence:** `rept_cod` is the reporter dimension key. `occp_cod` is a
+secondary attribute with an explicit *Unknown* member, and **any analysis by
+reporter occupation is valid only through 2025q4** — a limit that must appear
+visibly in the report itself, not only in this document.
+
 ## 4. Provenance and limitations
 
 - **Code lookups are not invented.** `outcome_codes.csv`, `role_codes.csv`,
