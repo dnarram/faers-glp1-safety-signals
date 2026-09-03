@@ -177,12 +177,13 @@ Three properties of the 321,944 analysable cases shape what the report may claim
 
 | Case contains | Cases | Share |
 |---|---|---|
-| Clinical terms only | 184,366 | 57.2% |
-| **Product use / administration only** | **74,242** | **23.0%** |
-| Both | 63,750 | 19.8% |
+| Clinical or unclassified terms only | 174,455 | 54.2% |
+| **Product use / administration only** | **80,875** | **25.1%** |
+| Both | 66,614 | 20.7% |
 
-Nearly one case in four reports **no clinical reaction at all** — only dosing
-errors or device problems. In a self-injected drug class, with compounded
+One case in four reports **no clinical reaction at all** — only dosing errors or
+device problems. The figure is deliberately conservative: unclassified terms are
+counted as clinical, so the true product-use share can only be higher. In a self-injected drug class, with compounded
 semaglutide in the background, that is a safety finding in itself, not data
 noise.
 
@@ -251,6 +252,51 @@ the window edge effect either.
 secondary attribute with an explicit *Unknown* member, and **any analysis by
 reporter occupation is valid only through 2025q4** — a limit that must appear
 visibly in the report itself, not only in this document.
+
+## 3.9b Restricting the fact tables without exhausting memory
+
+Power Query **re-evaluates a query every time another query merges against it**;
+it does not cache results. Merging `reac`, `outc` and `indi` against `demo_dedup`
+therefore rebuilt that query's entire chain three times — including the
+830,011-row `Table.Buffer` inside `drug_principal` — and drove an 8 GB machine
+into paging with no completion.
+
+The fix keeps every transformation but changes what they depend on:
+
+- **`ids_validos`**: the same deduplication and deleted-case anti-join carrying
+  only `primaryid`, `caseid`, `caseversion` — a 1.05M-cell buffer instead of
+  4.15M, with no dependency on `drug`. The fact tables merge against this.
+  It returns 321,944, matching `demo_dedup`, which doubles as a consistency check
+  between the two. A `Remove Duplicates` on the final one-column list guards
+  against the inverse failure: a repeated key would *multiply* `reac` rather than
+  restrict it — higher numbers, no error.
+- **Parallel loading disabled**, so peak memory is one evaluation rather than
+  several concurrently.
+- **One merge per apply**, saving between each.
+
+Restricting the fact tables is not optional: `reac` carried 1,038,542 rows
+against a correct 877,933, so every reaction count would have been inflated by
+18% with nothing to signal it.
+
+## 3.9c Indication: an attribute, not a third fact table
+
+`indi` is keyed by `primaryid` + `indi_drug_seq`, and that sequence points at the
+`drug_seq` of the drug the indication belongs to. Only the indication of the
+**principal molecule** is of interest, not those of concomitant medications.
+Filtering on the already-resolved `drug_seq` collapses 1,042,636 rows to 297,567,
+and to **292,329** after one indication per case.
+
+This removes a many-to-many relationship from the model and turns the
+diabetes-versus-weight axis into a slicer on the case dimension.
+
+**Tie-break for the 4,157 cases (1.4%) with more than one indication:** prefer any
+real indication over "unknown", then alphabetical. Deterministic across refreshes,
+and it keeps the informative value when a case carries both.
+
+Grouped over all 321,944 cases: Indicación desconocida 149,057 · Diabetes 80,411 ·
+Control de peso 54,858 · Sin indicación registrada 29,615 · Otra indicación 8,003.
+The join back is **left outer**, or the 29,615 cases with no indication for the
+principal molecule would be dropped.
 
 ## 3.10 Verification gates for the Power Query build
 
@@ -334,6 +380,15 @@ quality, consistent with 69.2% of cases coming from consumers.
   licensed and cannot be redistributed here, so no MedDRA level is reproduced
   and that terminology is not used. Consequence: the groupings are our editorial
   judgement and are not comparable with published MedDRA-based analyses.
+
+  **How terms were assigned.** 94 of the most frequent preferred terms and every
+  signal of interest were categorised by hand. The remaining 1,366 were assigned
+  by documented keyword rules (e.g. anything matching `device`, `product use`,
+  `dose administered` or `^injection site` becomes *Product use and
+  administration*). Together they cover **70.0%** of reaction rows; the other
+  6,937 distinct terms are left out of the file and surface as *Sin clasificar*,
+  shown as its own category rather than hidden. Hand assignments and rule
+  assignments are distinguished by the `asignacion` column.
 
   It carries **two levels**, because 17 categories make an unreadable legend but
   a useful detail axis:

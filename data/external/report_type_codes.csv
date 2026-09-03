@@ -1,0 +1,6 @@
+rept_cod,report_type_en,report_type_es,is_expedited
+EXP,Expedited (15-Day),Acelerado (15 días),TRUE
+PER,Periodic (Non-Expedited),Periódico (no acelerado),FALSE
+DIR,Direct,Directo,FALSE
+5DAY,5-Day,5 días,TRUE
+30DAY,30-Day,30 días,TRUE

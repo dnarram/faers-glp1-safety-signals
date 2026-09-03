@@ -1,97 +1,1461 @@
-pt,category_en,category_es,category_detail_en,category_detail_es,is_signal_of_interest
-Nausea,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE
-Vomiting,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE
-Diarrhoea,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE
-Constipation,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE
-Abdominal pain,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE
-Abdominal pain upper,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE
-Abdominal discomfort,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE
-Abdominal distension,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE
-Dyspepsia,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE
-Eructation,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE
-Flatulence,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE
-Gastrointestinal disorder,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE
-Gastrooesophageal reflux disease,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE
-Impaired gastric emptying,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE
-Gastroparesis,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE
-Ileus,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE
-Ileus paralytic,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE
-Intestinal obstruction,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE
-Aspiration,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE
-Pulmonary aspiration,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE
-Pancreatitis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE
-Pancreatitis acute,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE
-Pancreatitis necrotising,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE
-Cholelithiasis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE
-Cholecystitis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE
-Cholecystitis acute,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE
-Cholecystitis chronic,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE
-Cholecystitis infective,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE
-Thyroid cancer,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE
-Medullary thyroid cancer,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE
-Thyroid mass,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE
-Thyroid neoplasm,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE
-Thyroid disorder,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE
-Optic ischaemic neuropathy,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE
-Optic neuritis,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE
-Optic disc oedema,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE
-Optic nerve disorder,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE
-Retinopathy,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE
-Visual impairment,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,FALSE
-Vision blurred,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,FALSE
-Suicidal ideation,Neuropsychiatric,Neuropsiquiátrica,Psychiatric,Psiquiátrica,TRUE
-Depression,Neuropsychiatric,Neuropsiquiátrica,Psychiatric,Psiquiátrica,TRUE
-Depressed mood,Neuropsychiatric,Neuropsiquiátrica,Psychiatric,Psiquiátrica,TRUE
-Anxiety,Neuropsychiatric,Neuropsiquiátrica,Psychiatric,Psiquiátrica,FALSE
-Insomnia,Neuropsychiatric,Neuropsiquiátrica,Psychiatric,Psiquiátrica,FALSE
-Decreased appetite,Systemic and other,Sistémica y otras,Metabolic and nutritional,Metabólica y nutricional,FALSE
-Hunger,Systemic and other,Sistémica y otras,Metabolic and nutritional,Metabólica y nutricional,FALSE
-Weight decreased,Systemic and other,Sistémica y otras,Metabolic and nutritional,Metabólica y nutricional,FALSE
-Weight increased,Systemic and other,Sistémica y otras,Metabolic and nutritional,Metabólica y nutricional,FALSE
-Dehydration,Systemic and other,Sistémica y otras,Metabolic and nutritional,Metabólica y nutricional,FALSE
-Blood glucose increased,Systemic and other,Sistémica y otras,Metabolic and nutritional,Metabólica y nutricional,FALSE
-Hypoglycaemia,Systemic and other,Sistémica y otras,Metabolic and nutritional,Metabólica y nutricional,TRUE
-Acute kidney injury,Systemic and other,Sistémica y otras,Renal,Renal,TRUE
-Injection site pain,Product use and administration,Uso y administración del producto,Injection site reaction,Reacción en el lugar de inyección,FALSE
-Injection site erythema,Product use and administration,Uso y administración del producto,Injection site reaction,Reacción en el lugar de inyección,FALSE
-Injection site haemorrhage,Product use and administration,Uso y administración del producto,Injection site reaction,Reacción en el lugar de inyección,FALSE
-Injection site bruising,Product use and administration,Uso y administración del producto,Injection site reaction,Reacción en el lugar de inyección,FALSE
-Injection site pruritus,Product use and administration,Uso y administración del producto,Injection site reaction,Reacción en el lugar de inyección,FALSE
-Injection site reaction,Product use and administration,Uso y administración del producto,Injection site reaction,Reacción en el lugar de inyección,FALSE
-Injection site mass,Product use and administration,Uso y administración del producto,Injection site reaction,Reacción en el lugar de inyección,FALSE
-Injection site swelling,Product use and administration,Uso y administración del producto,Injection site reaction,Reacción en el lugar de inyección,FALSE
-Injection site rash,Product use and administration,Uso y administración del producto,Injection site reaction,Reacción en el lugar de inyección,FALSE
-Incorrect dose administered,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE
-Extra dose administered,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE
-Off label use,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE
-Product dose omission issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE
-Accidental underdose,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE
-Accidental overdose,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE
-Inappropriate schedule of product administration,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE
-Wrong technique in product usage process,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE
-Product use in unapproved indication,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE
-Drug ineffective,Product use and administration,Uso y administración del producto,Product effectiveness,Eficacia del producto,FALSE
-Therapeutic response changed,Product use and administration,Uso y administración del producto,Product effectiveness,Eficacia del producto,FALSE
-Condition aggravated,Product use and administration,Uso y administración del producto,Product effectiveness,Eficacia del producto,FALSE
-Headache,Neuropsychiatric,Neuropsiquiátrica,Neurological,Neurológica,FALSE
-Dizziness,Neuropsychiatric,Neuropsiquiátrica,Neurological,Neurológica,FALSE
-Fatigue,Systemic and other,Sistémica y otras,General and systemic,General y sistémica,FALSE
-Asthenia,Systemic and other,Sistémica y otras,General and systemic,General y sistémica,FALSE
-Malaise,Systemic and other,Sistémica y otras,General and systemic,General y sistémica,FALSE
-Illness,Systemic and other,Sistémica y otras,General and systemic,General y sistémica,FALSE
-Pain,Systemic and other,Sistémica y otras,General and systemic,General y sistémica,FALSE
-Feeling abnormal,Systemic and other,Sistémica y otras,General and systemic,General y sistémica,FALSE
-Fall,Systemic and other,Sistémica y otras,General and systemic,General y sistémica,FALSE
-Alopecia,Systemic and other,Sistémica y otras,Dermatological,Dermatológica,FALSE
-Rash,Systemic and other,Sistémica y otras,Dermatological,Dermatológica,FALSE
-Pruritus,Systemic and other,Sistémica y otras,Dermatological,Dermatológica,FALSE
-Hypersensitivity,Systemic and other,Sistémica y otras,Dermatological,Dermatológica,FALSE
-Arthralgia,Systemic and other,Sistémica y otras,Musculoskeletal,Musculoesquelética,FALSE
-Back pain,Systemic and other,Sistémica y otras,Musculoskeletal,Musculoesquelética,FALSE
-Dyspnoea,Systemic and other,Sistémica y otras,Cardiorespiratory,Cardiorrespiratoria,FALSE
-Cough,Systemic and other,Sistémica y otras,Cardiorespiratory,Cardiorrespiratoria,FALSE
-Nasopharyngitis,Systemic and other,Sistémica y otras,Infections,Infecciones,FALSE
-Urinary tract infection,Systemic and other,Sistémica y otras,Infections,Infecciones,FALSE
-Glycosylated haemoglobin increased,Systemic and other,Sistémica y otras,Metabolic and nutritional,Metabólica y nutricional,FALSE
-Blood glucose decreased,Systemic and other,Sistémica y otras,Metabolic and nutritional,Metabólica y nutricional,FALSE
-Device leakage,Product use and administration,Uso y administración del producto,Device issue,Problema del dispositivo,FALSE
+pt,category_en,category_es,category_detail_en,category_detail_es,is_signal_of_interest,asignacion
+Abdominal X-ray,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal abscess,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal adhesions,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal compartment syndrome,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal discomfort,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,manual
+Abdominal distension,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,manual
+Abdominal fat apron,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal hernia,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal hernia obstructive,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal hernia repair,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal incarcerated hernia,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal infection,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal injury,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal lymphadenopathy,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal mass,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal migraine,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Abdominal neoplasm,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal operation,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal pain,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,manual
+Abdominal pain lower,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal pain upper,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,manual
+Abdominal panniculectomy,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal rigidity,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal sepsis,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal symptom,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal tenderness,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal wall abscess,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal wall cyst,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal wall disorder,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal wall haematoma,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal wall haemorrhage,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal wall infection,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal wall mass,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abdominal wall neoplasm,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Abnormal loss of weight,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Abnormal weight gain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Accidental overdose,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,manual
+Accidental underdose,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,manual
+Acetonaemic vomiting,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Achromobacter infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Acinetobacter infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Acquired cystic kidney disease,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Action tremor,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Acute cholecystitis necrotic,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Acute kidney injury,Systemic and other,Sistémica y otras,Renal,Renal,TRUE,manual
+Acute macular neuroretinopathy,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Acute pulmonary oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Adenovirus infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Adjustment disorder with depressed mood,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Administration site pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Administration site pruritus,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Administration site rash,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Administration site urticaria,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Adnexa uteri pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Adrenal adenoma,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Adrenal cyst,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Adrenal disorder,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Adrenal gland abscess,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Adrenal gland cancer,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Adrenal gland operation,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Adrenal haematoma,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Adrenal haemorrhage,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Adrenal insufficiency,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Adrenal mass,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Adrenal neoplasm,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Adrenalectomy,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Adrenalitis,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Aerococcus urinae infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Age-related macular degeneration,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Air in device issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Alcaligenes infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Alcoholic pancreatitis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Allergic oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Alopecia,Systemic and other,Sistémica y otras,Dermatological,Dermatológica,FALSE,manual
+Alopecia areata,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Alopecia scarring,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Alopecia totalis,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Alopecia universalis,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Altered visual depth perception,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Amniotic cavity infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Amyloid related imaging abnormality-oedema/effusion,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Anal infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Anal pruritus,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Anal rash,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Anaplastic thyroid cancer,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Androgenetic alopecia,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Angioedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Anorectal infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Anti-reflux device removal,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Anti-thyroid antibody,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Anti-thyroid antibody increased,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Anti-thyroid antibody positive,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Anticipatory anxiety,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Antidepressant discontinuation syndrome,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Anxiety,Neuropsychiatric,Neuropsiquiátrica,Psychiatric,Psiquiátrica,FALSE,manual
+Anxiety disorder,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Anxiety disorder due to a general medical condition,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Appetite disorder,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Application site acne,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site bruise,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site burn,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site coldness,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site dermatitis,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site discharge,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site discolouration,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site discomfort,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site dryness,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site erosion,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site erythema,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site exfoliation,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site extravasation,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site haemorrhage,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site hypersensitivity,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site hypoaesthesia,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site irritation,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site joint pain,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site laceration,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site mass,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site pain,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site paraesthesia,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site pruritus,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site purpura,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site rash,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site reaction,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site scar,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site swelling,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site vesicles,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Application site wound,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Arthralgia,Systemic and other,Sistémica y otras,Musculoskeletal,Musculoesquelética,FALSE,manual
+Aspiration,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE,manual
+Aspiration joint,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE,regla
+Aspiration of gastric residual,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE,regla
+Aspiration pleural cavity,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE,regla
+Asthenia,Systemic and other,Sistémica y otras,General and systemic,General y sistémica,FALSE,manual
+Asymptomatic COVID-19,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Atypical migraine,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Atypical mycobacterial infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Autoimmune hypothyroidism,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Autoimmune pancreatitis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Autoimmune thyroid disorder,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Autoimmune thyroiditis,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Axillary pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+BRASH syndrome,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Back pain,Systemic and other,Sistémica y otras,Musculoskeletal,Musculoesquelética,FALSE,manual
+Bacterial abdominal infection,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Bacterial infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Bacteroides infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Basilar migraine,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Benign abdominal neoplasm,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Benign gastrointestinal neoplasm,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Benign neoplasm of adrenal gland,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Benign neoplasm of thyroid gland,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Benign renal neoplasm,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Beta haemolytic streptococcal infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Biliary abscess,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Biliary ascites,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Biliary catheter insertion,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Biliary cirrhosis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Biliary colic,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Biliary cyst,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Biliary dilatation,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Biliary dyskinesia,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Biliary fibrosis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Biliary fistula,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Biliary obstruction,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Biliary sepsis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Biliary tract disorder,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Biliary tract infection,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Binocular visual dysfunction,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Biopsy kidney,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Biopsy kidney abnormal,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Biopsy muscle,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Biopsy thyroid gland,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Biopsy thyroid gland abnormal,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Bladder pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Blindness,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Blindness cortical,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Blindness transient,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Blindness unilateral,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Blood glucose abnormal,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Blood glucose decreased,Systemic and other,Sistémica y otras,Metabolic and nutritional,Metabólica y nutricional,FALSE,manual
+Blood glucose fluctuation,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Blood glucose increased,Systemic and other,Sistémica y otras,Metabolic and nutritional,Metabólica y nutricional,FALSE,manual
+Blood parathyroid hormone abnormal,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Blood parathyroid hormone decreased,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Blood parathyroid hormone increased,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Blood thyroid stimulating hormone abnormal,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Blood thyroid stimulating hormone decreased,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Blood thyroid stimulating hormone increased,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Bone marrow oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Bone marrow oedema syndrome,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Bone pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Borrelia infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Bowel movement irregularity,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Bowel obstruction surgery,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Bowel preparation,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Brachioradial pruritus,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Brain oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Breakthrough COVID-19,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Breakthrough pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Breast oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Breast pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Burkholderia cepacia complex infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Burn infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Butterfly rash,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+COVID-19,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+COVID-19 immunisation,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+COVID-19 pneumonia,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Campylobacter gastroenteritis,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Campylobacter infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Cancer pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Candida infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Capripox viral infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Carcinoid tumour of the gastrointestinal tract,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Carcinoid tumour of the stomach,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Cardiac assistance device user,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Cardiac device implantation,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Cardiac infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Cardiorenal syndrome,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Cascade stomach,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Catheter site infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Catheter site oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Catheter site pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Catheter site pruritus,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Catheter site rash,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Central hypothyroidism,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Central nervous system infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Central pain syndrome,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Central serous chorioretinopathy,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Central vision loss,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Cervicogenic headache,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Cervix oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Change of bowel habit,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Chest pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Chikungunya virus infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Chlamydial infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Cholecystectomy,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Cholecystitis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,manual
+Cholecystitis acute,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,manual
+Cholecystitis chronic,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,manual
+Cholecystitis infective,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,manual
+Cholecystocholangitis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Cholecystostomy,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Cholelithiasis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,manual
+Cholelithiasis migration,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Cholelithiasis obstructive,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Cholelithotomy,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Chorioretinopathy,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Chronic fatigue syndrome,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Chronic idiopathic pain syndrome,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Chronic kidney disease,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Chronic kidney disease-mineral and bone disorder,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Chronic spontaneous urticaria,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Ciliary muscle spasm,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Circumoral oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Circumstance or information capable of leading to device use error,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Clear cell papillary renal cell carcinoma,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Clear cell renal cell carcinoma,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Clostridial infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Clostridium difficile infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Cluster headache,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Cold urticaria,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Cold-stimulus headache,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Colour blindness,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Colour blindness acquired,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Colour vision tests abnormal,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Completed suicide,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Complex regional pain syndrome,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Complication associated with device,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Complication of device insertion,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Complication of device removal,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Complications of transplanted kidney,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Computer vision syndrome,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Condition aggravated,Product use and administration,Uso y administración del producto,Product effectiveness,Eficacia del producto,FALSE,manual
+Congenital cystic kidney disease,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Congenital renal disorder,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Conjunctival oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Constipation,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,manual
+Corneal infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Corneal oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Coronavirus infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Corynebacterium infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Cough,Systemic and other,Sistémica y otras,Cardiorespiratory,Cardiorrespiratoria,FALSE,manual
+Creatinine renal clearance abnormal,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Creatinine renal clearance decreased,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Creatinine renal clearance increased,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Cyclic vomiting syndrome,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Cyclosporidium infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Cystic fibrosis respiratory infection suppression,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Cystoid macular oedema,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Cytomegalovirus gastroenteritis,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Cytomegalovirus infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Decompensated hypothyroidism,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Decreased appetite,Systemic and other,Sistémica y otras,Metabolic and nutritional,Metabólica y nutricional,FALSE,manual
+Dehydration,Systemic and other,Sistémica y otras,Metabolic and nutritional,Metabólica y nutricional,FALSE,manual
+Depressed level of consciousness,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Depressed mood,Neuropsychiatric,Neuropsiquiátrica,Psychiatric,Psiquiátrica,TRUE,manual
+Depression,Neuropsychiatric,Neuropsiquiátrica,Psychiatric,Psiquiátrica,TRUE,manual
+Depression postoperative,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Depression suicidal,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Depressive symptom,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Device adhesion issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device alarm issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device allergy,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device audio issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device breakage,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device capturing issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device colour issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device computer issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device connection issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device defective,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device delivery system issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device deployment issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device deposit issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device difficult to use,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device dislocation,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device dispensing error,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device effect decreased,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device effect delayed,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device electrical finding,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device electrical impedance issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device expulsion,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device extension damage,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device failure,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device ineffective,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device information output issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device infusion issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device interaction,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device intolerance,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device kink,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device lead damage,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device leakage,Product use and administration,Uso y administración del producto,Device issue,Problema del dispositivo,FALSE,manual
+Device loosening,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device maintenance issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device malfunction,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device material issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device mechanical issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device occlusion,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device operational issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device physical property issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device placement issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device power source issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device programming error,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device related bacteraemia,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device related infection,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device related sepsis,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device safety feature issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device temperature issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device use confusion,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device use error,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device use issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device wireless communication issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Device-device incompatibility,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Diabetic blindness,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Diabetic complication renal,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Diabetic end stage renal disease,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Diabetic foot infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Diabetic gastroenteropathy,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Diabetic gastroparesis,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE,regla
+Diabetic retinal oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Diabetic retinopathy,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Diarrhoea,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,manual
+Diarrhoea haemorrhagic,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Diarrhoea infectious,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Diastolic hypertension,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Dientamoeba infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Diffuse alopecia,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Discoloured vomit,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Distal intestinal obstruction syndrome,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE,regla
+Dizziness,Neuropsychiatric,Neuropsiquiátrica,Neurological,Neurológica,FALSE,manual
+Dizziness exertional,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Dizziness postural,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Drug administered in wrong device,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Drug dose omission by device,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Drug effective for unapproved indication,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Drug ineffective,Product use and administration,Uso y administración del producto,Product effectiveness,Eficacia del producto,FALSE,manual
+Drug ineffective for unapproved indication,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Drug withdrawal headache,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Drug-device interaction,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Dry age-related macular degeneration,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Duodenogastric reflux,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Dyspepsia,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,manual
+Dyspnoea,Systemic and other,Sistémica y otras,Cardiorespiratory,Cardiorrespiratoria,FALSE,manual
+Ear infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Ear infection fungal,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Ear lobe infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Ear pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Ear pruritus,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Ectopic pregnancy with contraceptive device,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Electrocardiogram ST segment depression,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Embedded device,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+End stage renal disease,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Endoscopic sleeve gastroplasty,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Endoscopy gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Endoscopy upper gastrointestinal tract,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Enterobacter infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Enterococcal infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Enterovirus infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Epstein-Barr virus infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Epstein-Barr virus infection reactivation,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Eructation,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,manual
+Escherichia infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Escherichia urinary tract infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Essential hypertension,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Essential tremor,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Euphoric mood,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Exfoliative rash,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Expired device used,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Expired product administered,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Exposure to contaminated device,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Extra dose administered,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,manual
+Extraocular muscle disorder,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Eye complication associated with device,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Eye infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Eye infection bacterial,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Eye infection fungal,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Eye infection staphylococcal,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Eye infection viral,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Eye oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Eye pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Eye pruritus,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Eyelid infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Eyelid oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Eyelid pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Eyelid rash,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Eyelids pruritus,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Face oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Facial pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Faecal vomiting,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Fall,Systemic and other,Sistémica y otras,General and systemic,General y sistémica,FALSE,manual
+Familial hemiplegic migraine,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Familial tremor,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Fatigue,Systemic and other,Sistémica y otras,General and systemic,General y sistémica,FALSE,manual
+Fear of weight gain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Febrile infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Feeling abnormal,Systemic and other,Sistémica y otras,General and systemic,General y sistémica,FALSE,manual
+Fibromyalgia,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Fixed bowel loop,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Flank pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Flatulence,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,manual
+Follicular thyroid cancer,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Foreign body aspiration,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE,regla
+Foreskin oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Fracture infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Fracture pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Frequent bowel movements,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Functional gastrointestinal disorder,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Fungal foot infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Fungal infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Fungal skin infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Fusobacterium infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Gallbladder abscess,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Gallbladder adenocarcinoma,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Gallbladder adhesion,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Gallbladder agenesis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Gallbladder atrophy,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Gallbladder cancer,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Gallbladder cancer stage IV,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Gallbladder cholesterolosis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Gallbladder disorder,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Gallbladder empyema,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Gallbladder enlargement,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Gallbladder haematoma,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Gallbladder hyperfunction,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Gallbladder hypofunction,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Gallbladder injury,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Gallbladder mass,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Gallbladder mucocoele,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Gallbladder necrosis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Gallbladder neoplasm,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Gallbladder obstruction,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Gallbladder oedema,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Gallbladder operation,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Gallbladder polyp,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Gallbladder rupture,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Gallbladder volvulus,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Gallstone ileus,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE,regla
+Gardnerella infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Gastric ileus,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE,regla
+Gastric infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Gastrocardiac syndrome,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastroduodenal artery aneurysm,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastroduodenal haemorrhage,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastroduodenal ulcer,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastroenteritis,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastroenteritis Escherichia coli,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastroenteritis bacterial,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastroenteritis eosinophilic,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastroenteritis listeria,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastroenteritis norovirus,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastroenteritis radiation,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastroenteritis rotavirus,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastroenteritis salmonella,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastroenteritis viral,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastroenteritis yersinia,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastroenteropancreatic neuroendocrine tumour disease,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal anastomotic leak,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal angiectasia,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal angiodysplasia,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal bacterial infection,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal bacterial overgrowth,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal cancer metastatic,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal candidiasis,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal carcinoma,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal carcinoma in situ,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal disorder,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,manual
+Gastrointestinal endoscopic therapy,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal erosion,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal fistula,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal fungal infection,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal gangrene,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal haemorrhage,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal hypermotility,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal hypomotility,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal infection,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal inflammation,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal injury,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal ischaemia,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal lymphoma,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal microorganism overgrowth,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal motility disorder,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal mucosa hyperaemia,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal mucosal disorder,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal mucosal exfoliation,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal necrosis,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal neoplasm,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal neuroendocrine carcinoma,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal neuroendocrine tumour,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal obstruction,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE,regla
+Gastrointestinal oedema,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal pain,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal perforation,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal polyp,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal polyp haemorrhage,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal procedural complication,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal scarring,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal sounds abnormal,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal stenosis,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal stoma complication,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal stoma output increased,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal stromal tumour,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal submucosal tumour,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal surgery,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal toxicity,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal tract adenoma,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal tract irritation,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal tract mucosal discolouration,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal tract mucosal pigmentation,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal tube insertion,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal ulcer,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal ulcer haemorrhage,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal vascular malformation haemorrhagic,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal viral infection,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal wall thickening,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrointestinal wall thinning,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrolithiasis,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrooesophageal cancer,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrooesophageal haemorrhage,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrooesophageal reflux disease,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,manual
+Gastrooesophageal sphincter insufficiency,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastroparesis postoperative,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE,regla
+Gastrorrhaphy,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastroschisis,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Gastrostomy,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Generalised anxiety disorder,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Generalised oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Genital infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Genital infection fungal,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Genital infection male,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Genital pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Genital rash,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Gestational hypertension,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Gestational hyperthyroidism,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Gingival pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Gingival pruritus,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Glaucoma drainage device placement,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Glycosylated haemoglobin,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Glycosylated haemoglobin abnormal,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Glycosylated haemoglobin decreased,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Glycosylated haemoglobin increased,Systemic and other,Sistémica y otras,Metabolic and nutritional,Metabólica y nutricional,FALSE,manual
+Graft infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Gravitational oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Greater trochanteric pain syndrome,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Groin infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Groin pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+HIV infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Haematological infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Haematoma infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Haematoma muscle,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Haemophilus infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Haemorrhagic cholecystitis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Haemorrhagic necrotic pancreatitis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Haemorrhagic thyroid cyst,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+"Hallucination, visual",Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Halo vision,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Headache,Neuropsychiatric,Neuropsiquiátrica,Neurological,Neurológica,FALSE,manual
+Helicobacter infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Helminthic infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Hemiplegic migraine,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Hepatic infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Hepatic pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Hepatobiliary cancer,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Hepatobiliary disease,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Hepatobiliary infection,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Hepatobiliary procedural complication,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Hepatobiliary scan abnormal,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Hepatorenal failure,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Hepatorenal syndrome,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Hereditary angioedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Hereditary angioedema with C1 esterase inhibitor deficiency,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Hernia pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Herpes virus infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Hunger,Systemic and other,Sistémica y otras,Metabolic and nutritional,Metabólica y nutricional,FALSE,manual
+Hydrocholecystis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Hyperadrenalism,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Hyperinsulinaemic hypoglycaemia,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Hyperparathyroidism,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Hyperparathyroidism primary,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Hyperparathyroidism secondary,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Hyperplasia adrenal,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Hyperplastic cholecystopathy,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Hyperpyrexia,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Hypersensitivity,Systemic and other,Sistémica y otras,Dermatological,Dermatológica,FALSE,manual
+Hypertension,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Hypertensive cardiomyopathy,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Hypertensive crisis,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Hypertensive emergency,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Hypertensive heart disease,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Hypertensive nephropathy,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Hypertensive urgency,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Hyperthyroidism,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Hypoglycaemia,Systemic and other,Sistémica y otras,Metabolic and nutritional,Metabólica y nutricional,TRUE,manual
+Hypoglycaemia neonatal,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Hypoglycaemia unawareness,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Hypoglycaemic coma,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Hypoglycaemic encephalopathy,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Hypoglycaemic seizure,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Hypoglycaemic unconsciousness,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Hypoparathyroidism,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Hypothalamic pituitary adrenal axis suppression,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Hypothyroidism,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Idiopathic angioedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Idiopathic intracranial hypertension,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Idiopathic pancreatitis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Idiopathic urticaria,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Ileus,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE,manual
+Ileus paralytic,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE,manual
+Illness,Systemic and other,Sistémica y otras,General and systemic,General y sistémica,FALSE,manual
+Illness anxiety disorder,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Immune-mediated adrenal insufficiency,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Immune-mediated gastrointestinal disorder,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Immune-mediated hypothyroidism,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Immune-mediated myasthenia gravis,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Immune-mediated pancreatitis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Immune-mediated renal disorder,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Impaired gastric emptying,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE,manual
+Implant site infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Implant site pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Implant site pruritus,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Inadequate aseptic technique in use of product,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Inappropriate schedule of product administration,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,manual
+Inappropriate schedule of product discontinuation,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Incision site pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Incision site pruritus,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Incision site rash,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Incorrect dose administered,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,manual
+Incorrect dose administered by device,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Incorrect dose administered by product,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Increased appetite,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Increased dose administered,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Infection in an immunocompromised host,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Infection parasitic,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Infection prophylaxis,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Infection protozoal,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Infection reactivation,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Infection susceptibility increased,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Infectious thyroiditis,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Inflammatory bowel disease,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Inflammatory pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Infrequent bowel movements,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Infusion site infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Infusion site oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Infusion site pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Infusion site pruritus,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Infusion site rash,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Infusion site urticaria,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Initial insomnia,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Injection site abscess,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site atrophy,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site bruising,Product use and administration,Uso y administración del producto,Injection site reaction,Reacción en el lugar de inyección,FALSE,manual
+Injection site calcification,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site cellulitis,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site coldness,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site cyst,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site deformation,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site dermatitis,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site discharge,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site discolouration,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site discomfort,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site dryness,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site dysaesthesia,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site eczema,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site erosion,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site erythema,Product use and administration,Uso y administración del producto,Injection site reaction,Reacción en el lugar de inyección,FALSE,manual
+Injection site exfoliation,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site extravasation,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site fibrosis,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site haematoma,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site haemorrhage,Product use and administration,Uso y administración del producto,Injection site reaction,Reacción en el lugar de inyección,FALSE,manual
+Injection site hyperaesthesia,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site hypersensitivity,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site hypertrophy,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site hypoaesthesia,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site indentation,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site induration,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site infection,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site inflammation,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site injury,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site irritation,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site joint pain,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site laceration,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site macule,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site mass,Product use and administration,Uso y administración del producto,Injection site reaction,Reacción en el lugar de inyección,FALSE,manual
+Injection site movement impairment,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site muscle atrophy,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site muscle weakness,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site necrosis,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site nerve damage,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site nodule,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site oedema,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site pain,Product use and administration,Uso y administración del producto,Injection site reaction,Reacción en el lugar de inyección,FALSE,manual
+Injection site pallor,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site papule,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site paraesthesia,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site phlebitis,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site plaque,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site pruritus,Product use and administration,Uso y administración del producto,Injection site reaction,Reacción en el lugar de inyección,FALSE,manual
+Injection site pustule,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site rash,Product use and administration,Uso y administración del producto,Injection site reaction,Reacción en el lugar de inyección,FALSE,manual
+Injection site reaction,Product use and administration,Uso y administración del producto,Injection site reaction,Reacción en el lugar de inyección,FALSE,manual
+Injection site scab,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site scar,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site streaking,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site swelling,Product use and administration,Uso y administración del producto,Injection site reaction,Reacción en el lugar de inyección,FALSE,manual
+Injection site telangiectasia,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site thrombosis,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site ulcer,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site urticaria,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site vasculitis,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site vesicles,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injection site warmth,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Injury associated with device,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Insomnia,Neuropsychiatric,Neuropsiquiátrica,Psychiatric,Psiquiátrica,FALSE,manual
+Instillation site pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Intention tremor,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Intentional device misuse,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Intentional device use issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Intentional dose omission,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Intentional medical device removal by patient,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Intentional overdose,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Intentional product use issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Intentional underdose,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Intercepted product preparation error,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Intercepted product storage error,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Intestinal angioedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Intestinal fistula infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Intestinal obstruction,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE,manual
+Intra-abdominal fluid collection,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Intra-abdominal haematoma,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Intra-abdominal haemorrhage,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Intra-abdominal vascular injury,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Intra-ocular injection,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Intraocular haematoma,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Intraocular lens implant,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Intraocular pressure decreased,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Intraocular pressure increased,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Intraocular pressure test,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Intraocular pressure test abnormal,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Irritable bowel syndrome,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Ischaemic limb pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+JC virus infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Kaleidoscope vision,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Keratomileusis,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE,regla
+Kidney congestion,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Kidney contusion,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Kidney enlargement,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Kidney fibrosis,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Kidney infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Kidney malformation,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Kidney malrotation,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Kidney rupture,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Kidney small,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Kidney transplant rejection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Klebsiella infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Klebsiella urinary tract infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Labile hypertension,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Large intestinal obstruction,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE,regla
+Large intestine infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Laryngeal oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Laryngeal pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Legionella infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Ligament pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Lip infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Lip oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Lip pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Lip pruritus,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Lipoedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Localised infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Localised oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Loss of therapeutic response,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Low birth weight baby,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Lower gastrointestinal haemorrhage,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Lower respiratory tract infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Lower respiratory tract infection bacterial,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Lower respiratory tract infection fungal,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Lower respiratory tract infection viral,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Lymph gland infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Lymph node pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Lymphoedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Macular cyst,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Macular degeneration,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Macular detachment,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Macular dystrophy congenital,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Macular fibrosis,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Macular hole,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Macular ischaemia,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Macular oedema,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Macular pigmentary changes,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Macular pseudohole,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Macular scar,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Macular telangiectasia,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Magnetic resonance imaging abdominal abnormal,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Major depression,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Malaise,Systemic and other,Sistémica y otras,General and systemic,General y sistémica,FALSE,manual
+Malassezia infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Malignant biliary obstruction,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Malignant hypertension,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Malignant neoplasm of renal pelvis,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Mechanical ileus,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE,regla
+Mechanical urticaria,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Meconium aspiration syndrome,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE,regla
+Medical device adjustment,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Medical device change,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Medical device discomfort,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Medical device entrapment,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Medical device implantation,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Medical device pain,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Medical device removal,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Medical device site bruise,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Medical device site discharge,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Medical device site discomfort,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Medical device site dryness,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Medical device site haemorrhage,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Medical device site induration,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Medical device site infection,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Medical device site injury,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Medical device site irritation,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Medical device site joint inflammation,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Medical device site pain,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Medical device site scar,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Medical device site swelling,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Medullary thyroid cancer,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,manual
+Meningococcal infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Mental fatigue,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Metapneumovirus infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Metastases to abdominal cavity,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Metastases to abdominal wall,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Metastases to adrenals,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Metastases to gastrointestinal tract,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Metastatic renal cell carcinoma,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Micrococcus infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Microsporidia infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Middle insomnia,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Migraine,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Migraine with aura,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Migraine without aura,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Mixed anxiety and depressive disorder,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Monocular vision,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Mood altered,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Mood swings,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Morganella infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Mucocutaneous rash,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle abscess,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle atrophy,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle contractions involuntary,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle contracture,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle contusion,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle discomfort,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle disorder,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle enzyme increased,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle fatigue,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle flap operation,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle haemorrhage,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle hernia,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle hypertrophy,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle injury,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle mass,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle necrosis,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle operation,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle rigidity,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle rupture,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle spasms,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle spasticity,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle strain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle strength abnormal,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle swelling,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle tension dysphonia,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle tightness,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle tone disorder,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Muscle twitching,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Musculoskeletal chest pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Musculoskeletal pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Myalgia,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Myalgia intercostal,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Myasthenia gravis,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Myasthenia gravis crisis,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Mycobacterial infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Mycobacterium abscessus infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Mycobacterium avium complex infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Mycobacterium ulcerans infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Mycoplasma infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Myocardial oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Myofascial pain syndrome,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Myxoedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Myxoedema coma,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Nail bed infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Nail infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Nasal oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Nasal pruritus,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Nasopharyngitis,Systemic and other,Sistémica y otras,Infections,Infecciones,FALSE,manual
+Nausea,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,manual
+Neck pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Necrotising soft tissue infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Needle fatigue,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Neonatal aspiration,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE,regla
+Neovascular age-related macular degeneration,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Neurogenic bowel,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Neurological infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Neuromyelitis optica spectrum disorder,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Neuropathic pruritus,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Neuropsychiatric syndrome,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+New daily persistent headache,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Night blindness,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Nipple pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Non-cardiac chest pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Non-cardiogenic pulmonary oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Non-pitting oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Non-proliferative retinopathy,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Norovirus infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Nosocomial infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Obstructive pancreatitis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Ocular cyst,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Ocular demodicosis,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Ocular discomfort,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Ocular fistula,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Ocular hyperaemia,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Ocular hypertension,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Ocular icterus,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Ocular ischaemic syndrome,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Ocular lymphoma,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Ocular melanoma,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Ocular myasthenia,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Ocular neoplasm,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Ocular pemphigoid,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Ocular procedural complication,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Ocular retrobulbar haemorrhage,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Ocular rosacea,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Ocular stroke,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Ocular vascular disorder,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Ocular vasculitis,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Oedema genital,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Oedema mouth,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Oedema mucosal,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Oedema peripheral,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Oedematous pancreatitis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Oesophageal infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Oesophageal oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Oesophageal pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Oesophagogastroduodenoscopy,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Oesophagogastroscopy,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Off label use,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,manual
+Off label use of device,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Omental oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Ophthalmic migraine,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Opportunistic infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Optic atrophy,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Optic disc disorder,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Optic disc drusen,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Optic disc haemorrhage,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Optic disc oedema,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,manual
+Optic disc vascular disorder,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Optic discs blurred,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Optic ischaemic neuropathy,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,manual
+Optic nerve compression,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Optic nerve cup/disc ratio increased,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Optic nerve disorder,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,manual
+Optic nerve infarction,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Optic nerve injury,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Optic nerve neoplasm,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Optic neuritis,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,manual
+Optic neuropathy,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Optical coherence tomography abnormal,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Oral bacterial infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Oral fungal infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Oral infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Oral pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Oral pruritus,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Orbital oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Oropharyngeal pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Orthostatic hypertension,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Ovarian oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Overdose,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Overflow diarrhoea,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Overweight,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Ovulation pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pain,Systemic and other,Sistémica y otras,General and systemic,General y sistémica,FALSE,manual
+Pain assessment,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pain in extremity,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pain in jaw,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pain management,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pain of skin,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pain threshold decreased,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Painful ejaculation,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Painful erection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Painful respiration,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Palatal oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pancreas infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pancreaticobiliary carcinoma,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Pancreatitis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,manual
+Pancreatitis acute,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,manual
+Pancreatitis bacterial,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Pancreatitis chronic,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Pancreatitis haemorrhagic,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Pancreatitis necrotising,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,manual
+Pancreatitis relapsing,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Panic attack,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Panic disorder,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Panic reaction,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Papillary thyroid cancer,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Papilloedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Papilloma viral infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Parainfluenzae virus infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Parasitic gastroenteritis,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Parathyroid cyst,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Parathyroid disorder,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Parathyroid gland enlargement,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Parathyroid gland operation,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Parathyroid hyperplasia,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Parathyroid tumour,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Parathyroid tumour benign,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Parathyroidectomy,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Parvovirus infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pasteurella infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Patellofemoral pain syndrome,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pelvic floor muscle weakness,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pelvic girdle pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pelvic pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Penile infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Penile pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Penile rash,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Perinatal depression,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Perineal infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Perineal pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Perineal rash,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Perinephric oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Periorbital oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Periorbital pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Persistent depressive disorder,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Persistent postural-perceptual dizziness,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Pharyngeal oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pleural infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pleuritic pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pneumococcal infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pneumocystis jirovecii infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pneumonia aspiration,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE,regla
+Pneumonitis aspiration,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE,regla
+Polymyalgia rheumatica,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Poor quality device used,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Poorly differentiated thyroid carcinoma,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Porcelain gallbladder,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Portal hypertension,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Portal hypertensive colopathy,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Portal hypertensive gastropathy,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Portopulmonary hypertension,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Post cholecystectomy syndrome,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Post procedural constipation,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Post procedural diarrhoea,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Post procedural hypothyroidism,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Post procedural infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Post procedural oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Post-acute COVID-19 syndrome,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Post-traumatic headache,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Post-traumatic pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Post-tussive vomiting,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Postoperative hypertension,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Postoperative ileus,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE,regla
+Postoperative renal failure,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Postoperative wound infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Postprandial hypoglycaemia,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Postrenal failure,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Postural tremor,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Pregnancy with contraceptive device,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Prehypertension,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Prerenal failure,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Prescribed overdose,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Prescribed underdose,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Primary biliary cholangitis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Primary headache associated with sexual activity,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Primary hypoparathyroidism,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Primary hypothyroidism,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Procedural dizziness,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Procedural headache,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Procedural nausea,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Procedural pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Procedural vomiting,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Product dose confusion,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Product dose omission in error,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Product dose omission issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,manual
+Product ineffective for unapproved use,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Product preparation error,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Product preparation issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Product quality control issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Product quality issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Product storage error,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Product storage issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Product use complaint,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Product use in unapproved indication,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,manual
+Product use in unapproved therapeutic environment,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Product use issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Product used for unknown indication,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Prophylaxis of nausea and vomiting,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Prostate infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Protein-losing gastroenteropathy,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Proteus infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pruritus,Systemic and other,Sistémica y otras,Dermatological,Dermatológica,FALSE,manual
+Pruritus allergic,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pruritus genital,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pseudohypoglycaemia,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pseudomonas infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pseudopapilloedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Psychiatric decompensation,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Psychiatric evaluation,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Psychiatric symptom,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Psychophysiologic insomnia,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Pubic pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pulmonary arterial hypertension,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pulmonary hypertension,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pulmonary oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pulmonary pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pulmonary renal syndrome,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Puncture site oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Puncture site pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Pyrexia,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Radiation associated pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Radiation hypothyroidism,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Radiation overdose,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Radicular pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Raoultella ornithinolytica infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Rash,Systemic and other,Sistémica y otras,Dermatological,Dermatológica,FALSE,manual
+Rash erythematous,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Rash follicular,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Rash macular,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Rash maculo-papular,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Rash morbilliform,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Rash papular,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Rash pruritic,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Rash pustular,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Rash vesicular,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Reactive gastropathy,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Reflux gastritis,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Reflux laryngitis,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Reflux nephropathy,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Removal of renal transplant,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal abscess,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal aneurysm,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal artery arteriosclerosis,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal artery dissection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal artery occlusion,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal artery stenosis,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal artery stent placement,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal atrophy,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal cancer,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal cancer metastatic,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal cancer recurrent,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal cancer stage I,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal cancer stage III,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal cancer stage IV,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal cell carcinoma,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal cell carcinoma stage I,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal colic,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal cortical necrosis,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal cyst,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal cyst haemorrhage,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal cyst infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal disorder,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal dysplasia,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal failure,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal function test abnormal,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal haematoma,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal haemorrhage,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal hamartoma,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal hypertension,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal hypertrophy,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal impairment,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal infarct,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal injury,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal ischaemia,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal lesion excision,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal lipoma,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal mass,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal necrosis,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal neoplasm,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal perivascular epithelioid cell tumour,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal procedural complication,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal stone removal,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal surgery,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal transplant,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal tubular acidosis,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal tubular atrophy,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal tubular disorder,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal tubular dysfunction,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal tubular injury,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal tubular necrosis,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal vascular thrombosis,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal vasculitis,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal vein compression,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Renal vein thrombosis,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Reproductive complication associated with device,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Respiratory depression,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Respiratory fatigue,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Respiratory muscle weakness,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Respiratory syncytial virus infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Respiratory tract infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Respiratory tract infection bacterial,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Respiratory tract infection viral,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Respiratory tract oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Resting tremor,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Retinal migraine,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Retinal oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Retinopathy,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,manual
+Retinopathy haemorrhagic,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Retinopathy proliferative,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Rhinovirus infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Root canal infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Rotavirus infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Sacral pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Salivary gland pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Sapovirus infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Scar pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Scleroedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Scrotal infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Scrotal oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Scrotal pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Self-induced vomiting,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Sepsis associated acute kidney injury,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Serratia infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Shock hypoglycaemic,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Short-bowel syndrome,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Shunt infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Silent thyroiditis,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Single functional kidney,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Sinus headache,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Sinus pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Skin bacterial infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Skin infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Skin oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Sleep apnoea device implant,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+"Sleep disorder due to general medical condition, insomnia type",Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Small intestinal obstruction,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE,regla
+Smooth muscle antibody positive,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Social anxiety disorder,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Soft tissue infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Somatic pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Somnolence,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Spinal cord infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Spinal pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Splenic infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Staphylococcal infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Staphylococcal skin infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Stenotrophomonas infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Stoma site infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Stoma site oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Stoma site pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Stoma site rash,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Stomach mass,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Stomach scan abnormal,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Streptococcal infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Streptococcal urinary tract infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Subacute pancreatitis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Subcapsular renal haematoma,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Subileus,Gastrointestinal motility,Motilidad gastrointestinal,Gastrointestinal motility,Motilidad gastrointestinal,TRUE,regla
+Sudden visual loss,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Suicidal behaviour,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Suicidal ideation,Neuropsychiatric,Neuropsiquiátrica,Psychiatric,Psiquiátrica,TRUE,manual
+Suicide attempt,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Suicide threat,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Superinfection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Superinfection bacterial,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Suprapubic pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Suspected COVID-19,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Suspected off label use,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Suspected product quality issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Suspected suicide,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Suspected suicide attempt,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Sweat gland infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Systemic bacterial infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Systemic infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Systemic lupus erythematosus rash,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Systolic hypertension,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Temporomandibular pain and dysfunction syndrome,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Tendon pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Tension headache,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Terminal insomnia,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Testicular oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Testicular pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Therapeutic product ineffective for unapproved indication,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Therapeutic response changed,Product use and administration,Uso y administración del producto,Product effectiveness,Eficacia del producto,FALSE,manual
+Therapeutic response decreased,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Therapeutic response delayed,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Therapeutic response increased,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Therapeutic response shortened,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Therapeutic response unexpected,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Thrombosis in device,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Thunderclap headache,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Thyroid C-cell hyperplasia,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Thyroid adenoma,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Thyroid calcification,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Thyroid cancer,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,manual
+Thyroid cancer metastatic,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Thyroid cancer recurrent,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Thyroid cancer stage I,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Thyroid cancer stage II,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Thyroid cancer stage III,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Thyroid cyst,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Thyroid cystectomy,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Thyroid disorder,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,manual
+Thyroid function test abnormal,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Thyroid gland injury,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Thyroid hormones decreased,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Thyroid hormones increased,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Thyroid mass,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,manual
+Thyroid neoplasm,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,manual
+Thyroid neoplasm removal,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Thyroid nodule removal,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Thyroid operation,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Thyroid pain,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Thyroid stimulating immunoglobulin,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Thyroid stimulating immunoglobulin increased,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Thyroid therapy,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Thyroidectomy,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Thyroiditis,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Thyroiditis acute,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Thyroiditis chronic,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Thyroiditis subacute,Thyroid,Tiroidea,Thyroid,Tiroidea,TRUE,regla
+Tinea infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Tongue fungal infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Tongue oedema,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Tongue pruritus,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Tooth infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Total adrenalectomy,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Tracheostomy infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Traumatic pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Traumatic pancreatitis,Pancreatobiliary,Pancreatobiliar,Pancreatobiliary,Pancreatobiliar,TRUE,regla
+Traumatic renal injury,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Trematode infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Tremor,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Tumour pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Tunnel vision,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Tympanic membrane disorder,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Tympanic membrane perforation,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Typical aura without headache,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Unadjusted dose administered,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Underdose,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Underweight,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Unevaluable device issue,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Unintentional medical device removal,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Unintentional use for unapproved indication,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Unknown schedule of product administration,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Upper gastrointestinal haemorrhage,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Upper gastrointestinal perforation,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Upper respiratory tract infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Upper respiratory tract infection bacterial,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Urachal sinus infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Urethral pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Urinary tract infection,Systemic and other,Sistémica y otras,Infections,Infecciones,FALSE,manual
+Urinary tract infection bacterial,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Urinary tract infection enterococcal,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Urinary tract infection fungal,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Urinary tract infection staphylococcal,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Urinary tract pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Urogenital infection bacterial,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Urticaria,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Urticaria cholinergic,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Urticaria chronic,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Urticaria vesiculosa,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Urticarial vasculitis,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Uterine infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Uterine pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Vaccination site pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Vaccination site pruritus,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Vaccine breakthrough infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Vaginal flatulence,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Vaginal infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Varicella zoster virus infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Vascular access site pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Vascular access site pruritus,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Vascular device infection,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Vascular device occlusion,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Vascular headache,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Vascular pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Vasculitic rash,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Vasculitis gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Ventricular assist device insertion,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Vesicoureteric reflux,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Vestibular migraine,Neuropsychiatric,Neuropsiquiátrica,Neuropsychiatric,Neuropsiquiátrica,FALSE,regla
+Viral diarrhoea,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Viral infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Viral rash,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Viral upper respiratory tract infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Vision blurred,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,FALSE,manual
+Vision correction operation,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Visual acuity reduced,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Visual acuity reduced transiently,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Visual brightness,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Visual field defect,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Visual field tests abnormal,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Visual impairment,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,FALSE,manual
+Visual perseveration,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Visual snow syndrome,Ophthalmic,Oftalmológica,Ophthalmic,Oftalmológica,TRUE,regla
+Volvulus of small bowel,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Vomiting,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,manual
+Vomiting projectile,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Vulvovaginal mycotic infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Vulvovaginal pain,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Vulvovaginal pruritus,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Vulvovaginal rash,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Weight abnormal,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Weight bearing difficulty,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Weight control,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Weight decreased,Systemic and other,Sistémica y otras,Metabolic and nutritional,Metabólica y nutricional,FALSE,manual
+Weight fluctuation,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Weight gain poor,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Weight increased,Systemic and other,Sistémica y otras,Metabolic and nutritional,Metabólica y nutricional,FALSE,manual
+Weight loss poor,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Weight normal,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+White coat hypertension,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Wound infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Wound infection bacterial,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Wound infection pseudomonas,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Wound infection staphylococcal,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla
+Wrong device used,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Wrong technique in device usage process,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+Wrong technique in product usage process,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,manual
+Wrong technique in product usage process performed in error,Product use and administration,Uso y administración del producto,Product use and administration,Uso y administración del producto,FALSE,regla
+X-ray gastrointestinal tract abnormal,Gastrointestinal,Gastrointestinal,Gastrointestinal,Gastrointestinal,FALSE,regla
+Yersinia infection,Systemic and other,Sistémica y otras,Systemic and other,Sistémica y otras,FALSE,regla

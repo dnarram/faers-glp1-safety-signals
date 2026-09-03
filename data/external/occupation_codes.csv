@@ -1,0 +1,7 @@
+occp_cod,occupation_en,occupation_es,is_healthcare,in_fda_table
+MD,Physician,Médico,TRUE,TRUE
+PH,Pharmacist,Farmacéutico,TRUE,TRUE
+OT,Other health-professional,Otro profesional sanitario,TRUE,TRUE
+LW,Lawyer,Abogado,FALSE,TRUE
+CN,Consumer,Consumidor,FALSE,TRUE
+HP,Health professional (undocumented code),Profesional sanitario (código no documentado),TRUE,FALSE
