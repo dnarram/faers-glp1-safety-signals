@@ -1,0 +1,6 @@
+grupo_indicacion,descripcion,es_indicacion_util,orden
+Diabetes,Diabetes tipo 2 y control glucémico,TRUE,1
+Control de peso,Obesidad y control crónico del peso,TRUE,2
+Otra indicación,Otra indicación registrada,TRUE,3
+Indicación desconocida,"El notificador indicó ""unknown indication""",FALSE,4
+Sin indicación registrada,No consta indicación para la molécula principal,FALSE,5

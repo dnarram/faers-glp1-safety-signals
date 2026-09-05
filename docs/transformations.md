@@ -177,13 +177,18 @@ Three properties of the 321,944 analysable cases shape what the report may claim
 
 | Case contains | Cases | Share |
 |---|---|---|
-| Clinical or unclassified terms only | 174,455 | 54.2% |
-| **Product use / administration only** | **80,875** | **25.1%** |
-| Both | 66,614 | 20.7% |
+| Clinical reaction only | 164,592 | 51.1% |
+| **Product use / administration only** | **87,257** | **27.1%** |
+| Both | 70,095 | 21.8% |
 
-One case in four reports **no clinical reaction at all** — only dosing errors or
-device problems. The figure is deliberately conservative: unclassified terms are
-counted as clinical, so the true product-use share can only be higher. In a self-injected drug class, with compounded
+More than one case in four reports **no clinical reaction at all** — only dosing
+errors or device problems. The figure is conservative: unclassified terms count
+as clinical, so the true share can only be higher.
+
+**27.1% is the final figure.** It moved as the category map grew (23.0% → 25.1%
+→ 27.0% → 27.1%) and has now converged; the map is closed. This single number
+goes in the report, the DAX measures and the documento explicativo — no other
+value for this finding appears anywhere. In a self-injected drug class, with compounded
 semaglutide in the background, that is a safety finding in itself, not data
 noise.
 
@@ -381,14 +386,34 @@ quality, consistent with 69.2% of cases coming from consumers.
   and that terminology is not used. Consequence: the groupings are our editorial
   judgement and are not comparable with published MedDRA-based analyses.
 
-  **How terms were assigned.** 94 of the most frequent preferred terms and every
-  signal of interest were categorised by hand. The remaining 1,366 were assigned
-  by documented keyword rules (e.g. anything matching `device`, `product use`,
-  `dose administered` or `^injection site` becomes *Product use and
-  administration*). Together they cover **70.0%** of reaction rows; the other
-  6,937 distinct terms are left out of the file and surface as *Sin clasificar*,
-  shown as its own category rather than hidden. Hand assignments and rule
-  assignments are distinguished by the `asignacion` column.
+  **How terms were assigned — and how far to trust it.** The map holds **6,133
+  terms covering 94.8% of reaction rows** across **ten** categories. Of those,
+  **94 were assigned by hand** (the most frequent terms and every signal of
+  interest) and **6,039 by ordered keyword rules**, first match wins. The
+  `asignacion` column records which is which, and the rules are in
+  `scripts/build_reaction_map.py`.
+
+  That 94 / 6,039 split is a difference in kind, so the rule output was audited
+  rather than assumed correct, and the audit found a real defect. The
+  cardiovascular rule matched `haemorrhage|bleeding` without regard to site and
+  had swept in vaginal, rectal, gastrointestinal and cerebral bleeds — **140
+  terms, 3,721 rows, 12.6% of that category**. Bleeding is now routed **by
+  anatomical site** ahead of the cardiovascular rule: rectal and digestive to
+  Gastrointestinal, cerebral to Neuropsychiatric, retinal to Ophthalmic, the
+  rest to Systemic. `Thrombocytopenia` (a platelet disorder), `Peripheral
+  swelling`, `Oedema peripheral`, `Pallor` and `Cardiac operation` (a procedure,
+  not an event of the organ operated on) were moved out for the same reason.
+  `Infections`, inspected identically, was clean.
+
+  The **307 terms carrying 80% of all reaction rows** were then reviewed term by
+  term — the audit trail is `docs/reaction_category_review.md`, which records
+  each term's row count, category and origin. The residual error lives in the
+  long tail, where it cannot move a chart.
+
+  The defensible description of this method is *keyword rules, audited and
+  hand-reviewed over the highest-frequency terms* — not *automatically
+  assigned*. The 5.2% that match no rule surface as **Sin clasificar**, shown as
+  its own category rather than hidden.
 
   It carries **two levels**, because 17 categories make an unreadable legend but
   a useful detail axis:

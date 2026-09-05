@@ -1,0 +1,107 @@
+codigo_pais,nombre_pais,region,es_iso
+A1,No especificado (código no ISO),No asignada,FALSE
+AE,Emiratos Árabes Unidos,Asia,TRUE
+AR,Argentina,América,TRUE
+AT,Austria,Europa,TRUE
+AU,Australia,Oceanía,TRUE
+AZ,Azerbaiyán,Asia,TRUE
+BA,Bosnia y Herzegovina,Europa,TRUE
+BD,Bangladesh,Asia,TRUE
+BE,Bélgica,Europa,TRUE
+BG,Bulgaria,Europa,TRUE
+BH,Bahrein,Asia,TRUE
+BR,Brasil,América,TRUE
+BS,Bahamas,América,TRUE
+BW,Botswana,África,TRUE
+CA,Canadá,América,TRUE
+CH,Suiza,Europa,TRUE
+CL,Chile,América,TRUE
+CN,China,Asia,TRUE
+CO,Colombia,América,TRUE
+CR,Costa Rica,América,TRUE
+CU,Cuba,América,TRUE
+CY,Chipre,Asia,TRUE
+CZ,Chequia,Europa,TRUE
+DE,Alemania,Europa,TRUE
+DK,Dinamarca,Europa,TRUE
+DO,República Dominicana,América,TRUE
+EC,Ecuador,América,TRUE
+EE,Estonia,Europa,TRUE
+EG,Egipto,África,TRUE
+ES,España,Europa,TRUE
+EU,Unión Europea (código no ISO usado por FAERS),No asignada,FALSE
+FI,Finlandia,Europa,TRUE
+FR,Francia,Europa,TRUE
+GB,Reino Unido de Gran Bretaña e Irlanda del Norte,Europa,TRUE
+GE,Georgia,Asia,TRUE
+GR,Grecia,Europa,TRUE
+GT,Guatemala,América,TRUE
+HK,Hong Kong,Asia,TRUE
+HN,Honduras,América,TRUE
+HR,Croacia,Europa,TRUE
+HU,Hungría,Europa,TRUE
+ID,Indonesia,Asia,TRUE
+IE,Irlanda,Europa,TRUE
+IL,Israel,Asia,TRUE
+IN,India,Asia,TRUE
+IQ,Iraq,Asia,TRUE
+IR,Irán (República Islámica del),Asia,TRUE
+IS,Islandia,Europa,TRUE
+IT,Italia,Europa,TRUE
+JM,Jamaica,América,TRUE
+JO,Jordania,Asia,TRUE
+JP,Japón,Asia,TRUE
+KR,República de Corea,Asia,TRUE
+KW,Kuwait,Asia,TRUE
+KZ,Kazajstán,Asia,TRUE
+LB,Líbano,Asia,TRUE
+LT,Lituania,Europa,TRUE
+LU,Luxemburgo,Europa,TRUE
+LV,Letonia,Europa,TRUE
+MA,Marruecos,África,TRUE
+MG,Madagascar,África,TRUE
+MK,Macedonia del Norte,Europa,TRUE
+MN,Mongolia,Asia,TRUE
+MT,Malta,Europa,TRUE
+MX,México,América,TRUE
+MY,Malasia,Asia,TRUE
+NG,Nigeria,África,TRUE
+NL,Países Bajos,Europa,TRUE
+NO,Noruega,Europa,TRUE
+NZ,Nueva Zelandia,Oceanía,TRUE
+OM,Omán,Asia,TRUE
+PA,Panamá,América,TRUE
+PE,Perú,América,TRUE
+PF,French Polynesia,Oceanía,TRUE
+PH,Filipinas,Asia,TRUE
+PK,Pakistán,Asia,TRUE
+PL,Polonia,Europa,TRUE
+PR,Puerto Rico,América,TRUE
+PS,Estado de Palestina (el) *,Asia,TRUE
+PT,Portugal,Europa,TRUE
+PY,Paraguay,América,TRUE
+QA,Qatar,Asia,TRUE
+RO,Rumania,Europa,TRUE
+RS,Serbia,Europa,TRUE
+RU,Federación de Rusia,Europa,TRUE
+SA,Arabia Saudita,Asia,TRUE
+SE,Suecia,Europa,TRUE
+SG,Singapur,Asia,TRUE
+SI,Eslovenia,Europa,TRUE
+SK,Eslovaquia,Europa,TRUE
+SV,El Salvador,América,TRUE
+SY,República Árabe Siria,Asia,TRUE
+SZ,Eswatini,África,TRUE
+TH,Tailandia,Asia,TRUE
+TN,Túnez,África,TRUE
+TR,Türkiye,Asia,TRUE
+TW,Taiwan,Asia,TRUE
+UA,Ucrania,Europa,TRUE
+UM,U.S. Outlying Islands,Oceanía,TRUE
+US,Estados Unidos de América,América,TRUE
+UY,Uruguay,América,TRUE
+VN,Viet Nam,Asia,TRUE
+XG,No especificado (código no ISO),No asignada,FALSE
+ZA,Sudáfrica,África,TRUE
+ZW,Zimbabwe,África,TRUE
+(Sin país),Sin país registrado,No asignada,FALSE
