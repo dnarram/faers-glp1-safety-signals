@@ -5,3 +5,4 @@ OT,Other health-professional,Otro profesional sanitario,TRUE,TRUE
 LW,Lawyer,Abogado,FALSE,TRUE
 CN,Consumer,Consumidor,FALSE,TRUE
 HP,Health professional (undocumented code),Profesional sanitario (código no documentado),TRUE,FALSE
+(Sin ocupación),Not recorded,Sin ocupación registrada,FALSE,FALSE
