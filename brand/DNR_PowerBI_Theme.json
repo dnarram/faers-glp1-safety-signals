@@ -1,0 +1,360 @@
+{
+  "name": "DNR Claro — Farmacovigilancia GLP-1",
+  "dataColors": [
+    "#B95319",
+    "#64748B",
+    "#8C4516",
+    "#E29A5C",
+    "#4A525D",
+    "#94A3B8",
+    "#2C3E50",
+    "#162B43"
+  ],
+  "background": "#FAFAFA",
+  "secondaryBackground": "#E2E8F0",
+  "foreground": "#2C3E50",
+  "tableAccent": "#B95319",
+  "hyperlink": "#B95319",
+  "good": "#64748B",
+  "neutral": "#94A3B8",
+  "bad": "#8C4516",
+  "maximum": "#8C4516",
+  "center": "#B95319",
+  "minimum": "#E29A5C",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Inter",
+      "fontSize": 32,
+      "color": "#162B43"
+    },
+    "title": {
+      "fontFace": "Inter",
+      "fontSize": 14,
+      "color": "#162B43"
+    },
+    "header": {
+      "fontFace": "Inter",
+      "fontSize": 12,
+      "color": "#162B43"
+    },
+    "label": {
+      "fontFace": "Inter",
+      "fontSize": 10,
+      "color": "#2C3E50"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FAFAFA"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E2E8F0"
+              }
+            },
+            "radius": 4
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": {
+              "solid": {
+                "color": "#162B43"
+              }
+            },
+            "background": {
+              "solid": {
+                "color": "#FAFAFA"
+              }
+            },
+            "alignment": "left",
+            "fontFamily": "Inter",
+            "fontSize": 13,
+            "bold": true
+          }
+        ],
+        "categoryAxis": [
+          {
+            "show": true,
+            "labelColor": {
+              "solid": {
+                "color": "#64748B"
+              }
+            },
+            "fontFamily": "Inter",
+            "fontSize": 10,
+            "gridlineShow": false,
+            "showAxisTitle": false
+          }
+        ],
+        "valueAxis": [
+          {
+            "show": true,
+            "labelColor": {
+              "solid": {
+                "color": "#64748B"
+              }
+            },
+            "fontFamily": "Inter",
+            "fontSize": 10,
+            "gridlineShow": true,
+            "gridlineColor": {
+              "solid": {
+                "color": "#E2E8F0"
+              }
+            },
+            "gridlineThickness": 1,
+            "gridlineStyle": "solid",
+            "showAxisTitle": false
+          }
+        ],
+        "legend": [
+          {
+            "show": true,
+            "position": "Top",
+            "labelColor": {
+              "solid": {
+                "color": "#2C3E50"
+              }
+            },
+            "fontFamily": "Inter",
+            "fontSize": 10,
+            "showTitle": false
+          }
+        ],
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#2C3E50"
+              }
+            },
+            "fontFamily": "Inter",
+            "fontSize": 10
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "labels": [
+          {
+            "color": {
+              "solid": {
+                "color": "#162B43"
+              }
+            },
+            "fontFamily": "Inter",
+            "fontSize": 30,
+            "bold": true
+          }
+        ],
+        "categoryLabels": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#64748B"
+              }
+            },
+            "fontFamily": "Inter",
+            "fontSize": 11
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#FAFAFA"
+              }
+            }
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#E2E8F0"
+              }
+            },
+            "radius": 4
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "lineChart": {
+      "*": {
+        "lineStyles": [
+          {
+            "strokeWidth": 2,
+            "showMarker": true,
+            "markerSize": 5
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "header": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#162B43"
+              }
+            },
+            "fontFamily": "Inter",
+            "fontSize": 11,
+            "bold": true
+          }
+        ],
+        "items": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#2C3E50"
+              }
+            },
+            "fontFamily": "Inter",
+            "fontSize": 10
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "grid": [
+          {
+            "gridVertical": false,
+            "gridHorizontal": true,
+            "gridHorizontalColor": {
+              "solid": {
+                "color": "#E2E8F0"
+              }
+            },
+            "outlineColor": {
+              "solid": {
+                "color": "#E2E8F0"
+              }
+            }
+          }
+        ],
+        "columnHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#162B43"
+              }
+            },
+            "backColor": {
+              "solid": {
+                "color": "#FAFAFA"
+              }
+            },
+            "fontFamily": "Inter",
+            "bold": true
+          }
+        ],
+        "values": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#2C3E50"
+              }
+            },
+            "fontFamily": "Inter"
+          }
+        ]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "columnHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#162B43"
+              }
+            },
+            "fontFamily": "Inter",
+            "bold": true
+          }
+        ],
+        "rowHeaders": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#162B43"
+              }
+            },
+            "fontFamily": "Inter"
+          }
+        ],
+        "values": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#2C3E50"
+              }
+            },
+            "fontFamily": "Inter"
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FAFAFA"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FAFAFA"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}
