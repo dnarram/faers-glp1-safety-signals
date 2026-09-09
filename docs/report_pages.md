@@ -1,25 +1,70 @@
 # Report pages
 
-Requirements checklist from the assignment, with where each is satisfied.
+Every figure below is verified against SQL. A visual that disagrees is wrong.
+
+## Headline figures
+
+| | |
+|---|---|
+| Analysable cases | **321,944** |
+| Reactions | **877,933** (2.73 per case) |
+| Serious cases | **96,574** (30.0%) |
+| Deaths | **4,159** (1.29%) |
+| **Cases with no adverse reaction at all — only product-use error** | **51,802 (16.1%)** |
+| Window | 2021-01-01 to 2026-06-30 (2026 is a half year) |
+
+## Pages
 
 | Page | Purpose | Key visuals |
 |---|---|---|
-| 0. Portada | Title, scope, data window, source | text + navigation buttons |
-| 1. Resumen ejecutivo | Readable in under a minute | KPI cards (Casos, % graves, mortales), trend line, top-10 **clinical** reaction bar, and a dedicated visual for the 23.0% product-use finding (see below) |
-| 2. Evolución temporal | Time intelligence + regulatory context | quarterly line with `dim_hito_regulatorio` overlay, YoY %, 4-quarter moving average |
-| 3. Análisis cruzado | Molecule × reaction category | matrix/heatmap, distribution by age band and sex |
-| 4. Detalle | Maximum granularity, drillthrough target | detail matrix down to case level |
+| 0. Portada | Title, scope, source, window | text, navigation buttons |
+| 1. Resumen ejecutivo | Readable in under a minute | KPI cards; quarterly trend; top-10 **clinical** reactions; the 16.1% split |
+| 2. Evolución temporal | Time intelligence + regulatory context | quarterly line with `dim_hito_regulatorio` markers, YoY %, 4-quarter moving average |
+| 3. Análisis cruzado | Molecule x indication x category | matrix, age band and sex distribution |
+| 4. Detalle | Maximum granularity, drillthrough target | case-level matrix |
 
-## The 23% product-use visual (executive summary)
+## Page 1 — the two visuals that carry the report
 
-74,242 cases — 23.0% — report **no clinical reaction at all**, only dosing errors
-or device problems. This is a headline finding for a self-injected drug class,
-not a methodological footnote, and it gets its own visual: a donut or stacked bar
-splitting cases into *clinical only* (57.2%) / *both* (19.8%) / *product use
-only* (23.0%), with a one-line caption.
+**Top clinical reactions, by cases** (the product-use group is excluded here —
+that is the hidden page filter):
 
-It also explains, in plain sight, why the clinical pages filter that category
-out — the reader sees the excluded volume rather than wondering where it went.
+| Cases | Reaction |
+|---|---|
+| 35,022 | Nausea |
+| 22,382 | Injection site pain |
+| 20,428 | Diarrhoea |
+| 19,678 | Vomiting |
+| 13,119 | Constipation |
+| 12,385 | Blood glucose increased |
+| 10,934 | Fatigue |
+| 10,146 | Decreased appetite |
+
+Nausea leading is the point: once medication errors are separated out, the
+clinical profile is the expected one. Without that separation
+`Incorrect dose administered` outranks it, and the report's headline becomes a
+medication error rather than a clinical signal.
+
+**The 16.1% split** — a donut or stacked bar over all 321,944 cases:
+
+| Cases | Share | |
+|---|---|---|
+| 188,799 | 58.6% | Clinical reaction only |
+| 77,279 | 24.0% | Both |
+| **51,802** | **16.1%** | **Product-use error only** |
+| 4,064 | 1.3% | Non-informative terms only |
+
+## Page 3 — molecule x indication
+
+The cross-dimension analysis the assignment asks for. Tirzepatide is reported
+more for weight control than for diabetes; dulaglutide is almost purely
+diabetes:
+
+| Molecule | Diabetes | Weight | Unknown | Total |
+|---|---|---|---|---|
+| Tirzepatida | 26,191 | **33,213** | 79,556 | 159,560 |
+| Semaglutida | 25,389 | 12,041 | 29,592 | 91,504 |
+| Dulaglutida | 17,310 | **225** | 22,650 | 48,551 |
+| Liraglutida | 2,880 | 1,363 | 3,412 | 11,759 |
 
 ## Mandatory features
 
@@ -28,37 +73,32 @@ out — the reader sees the excluded volume rather than wondering where it went.
   back button.
 - **Bookmarks:** (a) show/hide the slicer panel on pages 2 and 3; (b) a *reset
   filters* bookmark restoring the default state.
-- **Visible filters:** slicers for date range, molecule, country and
-  seriousness.
-- **Hidden filters:** applied in the filter pane, documented rather than
-  invisible —
-  - report level: deleted cases excluded, non-surviving case versions excluded;
-  - page level (2, 3): `role_cod` restricted to PS/SS, so concomitant
-    medications do not distort attribution; **and reaction category is
-    restricted to exclude `Product use and administration`**, so the clinical
-    analysis is not dominated by dosing errors — the 23.0% is shown on the
-    executive page instead of being silently dropped;
-  - visual level: blank/unknown preferred terms excluded from the top-N visuals.
-- **Navigation:** button menu present on every page.
-- **Theme:** single custom JSON theme applied across all pages.
+- **Visible filters:** slicers for date range, molecule, country, seriousness.
+- **Hidden filters**, documented rather than invisible:
+  - report level: deleted cases and superseded versions already excluded in
+    Power Query;
+  - page level (1, 2, 3): reaction group restricted to `Reacción clínica`, so
+    the clinical analysis is not dominated by dosing errors — the excluded
+    volume is shown on page 1 instead of being silently dropped;
+  - visual level: `Sin clasificar` excluded from the top-N visuals.
+- **Navigation:** button menu on every page.
+- **Theme:** one custom JSON theme across all pages.
 
-## Visible caveats inside the report
+## Caveats that must be visible in the report, not only in the document
 
-Two limits must be readable in the report itself, not only in the documento
-explicativo:
-
-- Any visual split by **reporter occupation** carries a note that `occp_cod` is
-  87% null by 2026q2, so that dimension is only valid **through 2025q4**. Either
-  cap the visual's date filter at 2025q4 or label it.
-- The seriousness KPI carries a note that its denominator is all cases, and that
-  69.2% of cases are consumer-reported with a 22.3% outcome-recording rate
-  against a physician's 68.9%.
+- **2026 is a half year** (to 30 June). On any yearly chart it will look like a
+  collapse. Label it. The year-on-year measure compares like with like — January
+  to June 2026 against January to June 2025, +78.4% — so the growth reading is
+  the honest one.
+- **Reporter occupation is only valid through 2025q4**: `occp_cod` is 87% null
+  by 2026q2. Cap or label any visual using it.
+- **The seriousness rate reflects who reports.** Consumers file 69% of cases and
+  record an outcome 22% of the time, against a physician's 69%.
 
 ## Deliverables
 
 - `Naranjo_David_TrabajoPBI.pbix`
 - `Naranjo_David_TrabajoPBI.pdf` (max 5 pages)
 
-Raw FAERS extracts are too large to submit; `data/raw/_download_manifest.csv`
-plus the source URL in the README cover the "ficheros de datos originales"
-requirement, and `data/curated/*.csv` ships the processed data.
+Raw FAERS is too large to submit: `data/raw/_download_manifest.csv` plus the
+source URL cover the data-origin requirement.
