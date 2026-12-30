@@ -1,7 +1,8 @@
 # Brand application
 
-The report follows the DNR identity system (`brand/ManualIdentidadMarcaDNR_v2.pdf`,
-v2.0). This file records how that system maps onto a pharmacovigilance dashboard
+The report follows the DNR identity system (brand manual v2.0). The manual and
+the logo files are not redistributed in this repository; the Power BI theme that
+encodes them is (`brand/DNR_PowerBI_Theme.json`). This file records how that system maps onto a pharmacovigilance dashboard
 and — where the manual is silent — how the gaps were filled and verified.
 
 ## Why the manual is used as the authority
@@ -21,25 +22,62 @@ against the specified `#162B43`, the difference being antialiasing.
 
 ## Mode: light
 
-Light canvas `#FAFAFA`. The manual sanctions both modes and explicitly lists
+Light, in two tones. The manual sanctions both modes and explicitly lists
 dashboards under dark, but light was chosen because report screenshots go into
 the written document, and the light palette carries the AAA ratios.
 
+Manual §2 defines the light range as **`#FAFAFA` to `#E2E8F0`**, and the report
+uses both ends of it: the page is `#E2E8F0`, the visuals sit on `#FAFAFA`. A
+single tone for both left every card indistinguishable from the canvas, with only
+a 1px border doing the work — and manual §6 bans the drop shadow that would
+normally separate them. Two sanctioned tones give real elevation with no effect
+at all.
+
 Consequence, from manual §10: **only the *Claro* logo variants may be used**.
 `SimpleOscuro` and `ComplejoOscuro` are archived on transparent backgrounds,
-which invites exactly the misuse the manual flags. They are not in `brand/`.
+which invites exactly the misuse the manual flags. They are not used.
 
 ## Role of each colour
 
 | Role | Colour | Where |
 |---|---|---|
-| Canvas | `#FAFAFA` | page and every visual background |
+| Page canvas | `#E2E8F0` | the page and outspace — the ground cards sit on |
+| Card surface | `#FAFAFA` | every visual background |
 | Ink | `#162B43` | titles, KPI numbers |
 | Body | `#2C3E50` | data labels, table values |
 | Accent | `#B95319` | the focal series in every chart |
 | Muted / "the rest" | `#64748B` | non-focal series, axis labels |
-| Gridlines | `#E2E8F0` | recessive only |
+| Gridlines | `#E2E8F0` | recessive only, inside cards |
 | Severity ramp | `#E29A5C` → `#B95319` → `#8C4516` | ordinal scales |
+
+### Text on the page canvas is Antracita, never Slate
+
+The two-tone canvas costs one combination, verified against the WCAG 2.1 formula
+that reproduces the manual's own table exactly:
+
+| Combination | Ratio | AA, normal text |
+|---|---|---|
+| `#162B43` on `#E2E8F0` | 11.66:1 | passes (AAA) |
+| `#2C3E50` on `#E2E8F0` | 8.91:1 | passes (AAA) |
+| `#64748B` on `#E2E8F0` | **3.86:1** | **fails** — large text only |
+| `#B95319` on `#E2E8F0` | 3.95:1 | fails — large text only |
+
+Gris Slate keeps its role for axis labels and non-focal series, because those
+live **inside** a `#FAFAFA` card where it is 4.56:1. But any small text placed
+directly on the page — the caveat footer above all — is **Antracita `#2C3E50`**.
+Copper on the raw canvas is likewise for headings and rules, not body text.
+
+## The header band
+
+Every page opens with a 64px band, which is where the identity lives:
+
+- `#FAFAFA` band on the `#E2E8F0` page — not a navy one. A dark band would
+  require `SimpleOscuro`, which the report deliberately does not use.
+- `SimpleClaro.png` left, at or above its 64px minimum, with the clear space of
+  manual §11 (a margin equal to the diameter of the N's upper-right node).
+- Page title in Inter Bold 20 `#162B43`; navigation buttons right.
+- Closed by a 2px rule in `#B95319` — the one place copper is structural rather
+  than a data mark.
 
 ## The one design decision the manual does not make
 
@@ -85,10 +123,11 @@ manual was introduced, and no colour carries two meanings.
 ## Rules enforced by the theme file rather than by memory
 
 `brand/DNR_PowerBI_Theme.json` encodes manual §6 (the golden rule of effects):
-drop shadows off, visual borders a flat 1px `#E2E8F0`, no gradients, backgrounds
-solid `#FAFAFA`. `dataColors` is ordered copper-first so a single-series visual is
-copper by default and a two-series visual is highlight-vs-rest with no manual
-styling. Ten colours appear in the file and **all ten are from the manual**.
+drop shadows off, visual borders a flat 1px `#E2E8F0`, no gradients, visual
+backgrounds solid `#FAFAFA` on an `#E2E8F0` page. `dataColors` is ordered
+copper-first so a single-series visual is copper by default and a two-series
+visual is highlight-vs-rest with no manual styling. Ten colours appear in the
+file and **all ten are from the manual**.
 
 ## Typography
 

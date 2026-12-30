@@ -22,6 +22,12 @@ the work being assessed.
   `20230500`); a typed `COPY` aborts on them. Typing happens in Power Query.
 - **Headers are read per file, not hardcoded.** FAERS changes column layouts
   between quarters; the loader reports drift instead of silently misaligning.
+  *What that sentence does and does not cover:* the cross-quarter comparison
+  (`faers_raw._layout_log`) was added after the 22-quarter load of 2026-09-01,
+  so it never ran on the data this project uses, and it only prints — it cannot
+  stop a load. What protected that load is the per-file header read together
+  with `to_jsonb(t) ->> 'name'` in step 03. Checked afterwards: no column the
+  model reads is entirely NULL in any of the 22 quarters.
 - **Ragged lines are padded or truncated** to the header width and counted.
 - **The deleted-cases file has no header.** Its first line is a single space,
   followed by one case id per line. Read through the normal header path it
@@ -86,7 +92,9 @@ Two points worth stating in the documento explicativo:
   republishing an unchanged case version in consecutive quarters, not a pipeline
   duplication — the coverage-by-quarter profile grows smoothly with no doubled
   quarter. Power Query still takes the `primaryid` set as distinct, so they
-  collapse.
+  collapse **in `demo` only**. Their fact rows were loaded with both quarters and
+  stay doubled — 17 `reac` rows, 23 `drug`, 4 `indi`, 3 `outc`. They are part
+  of the repeated rows declared in §3.8c and no case count sees them.
 
 ### 3.2 Anti-join against deleted cases
 
@@ -96,25 +104,37 @@ on `caseid` (the deleted-cases file carries no `primaryid`).
 ### 3.3 Combination products: splitting `prod_ai`
 
 `prod_ai` separates the active ingredients of combination products with `\`
-(e.g. `INSULIN GLARGINE\LIXISENATIDE` for Soliqua). Split by `\` so that the
-GLP-1 component is matched on its own.
+(e.g. `INSULIN GLARGINE\LIXISENATIDE` for Soliqua). **The model does not split
+it.** It looks for the molecule and brand names inside `prod_ai` and `drugname`
+concatenated (`Text.Contains`), which finds the GLP-1 component of a combination
+without splitting anything.
+
+The names are tested in a fixed order, semaglutide first. That order decides
+exactly one case: primaryid 266875171, whose principal row is the compounded
+`CYANOCOBALAMIN\SEMAGLUTIDE\TIRZEPATIDE`, counts as semaglutide. The figure
+harness tests the names in the same order, so both agree on every case.
 
 ### 3.4 Principal molecule per case
 
 A case has many drugs and many reactions; joining both explodes the counts (a
-fan trap). To keep `dim_farmaco` a clean one-to-many, exactly one molecule is
+fan trap). To keep `dim_molecula` a clean one-to-many, exactly one molecule is
 chosen per case:
 
 > Among the `drug` rows of a case whose `prod_ai` or `drugname` matches the GLP-1
 > pattern, take the first by: `role_cod` tier (**PS**, then **SS**, then any
-> remaining role), then **lowest `drug_seq`**, then `drugname` alphabetically.
+> remaining role), then **lowest `drug_seq`**.
 
 The tie-break on `drug_seq` matters: a case can carry several PS drugs, and
 without a deterministic rule two refreshes could assign different molecules to
 the same case. The case keeps its original `role_cod` as a switchable dimension.
 
-**Three tiers, not two.** Stopping at PS and SS leaves **43,988 cases (12.5%)**
-with no molecule at all, because the GLP-1 was only ever reported as concomitant,
+A third key, `drugname`, exists in `sql/05` and in the figure harness but not in
+the model. It changes nothing: 7,213 analysable cases do tie on tier and
+`drug_seq`, always between rows of the same product (FDA multi-row regimens),
+never between two different molecules.
+
+**Three tiers, not two.** Stopping at PS and SS leaves **43,988 case versions
+(12.5% of the 351,596 loaded)** with no molecule at all, because the GLP-1 was only ever reported as concomitant,
 interacting or not administered:
 
 | | Cases |
@@ -123,12 +143,16 @@ interacting or not administered:
 | **GLP-1 only as C / I / DN** | **43,988 (12.5%)** |
 | Any role — every case resolves | 351,596 |
 
-Those 43,988 would otherwise surface as a blank slice in every `dim_farmaco`
+Those three rows count **case versions**, before deduplication. Over the
+**321,944 analysable cases** the split is 286,116 as PS or SS and **35,828
+(11.1%)** only as C / I / DN — the figure to use next to any other in this file.
+
+Those cases would otherwise surface as a blank slice in every `dim_molecula`
 legend. The third tier resolves them; filtering `role_cod` to PS/SS restores
 strict attribution in one slicer.
 
 **Limitations:** a case reporting two GLP-1 agonists is attributed to one of
-them; and for the 12.5% resolved by the third tier the drug was *not* reported as
+them; and for the 11.1% of analysable cases resolved by the third tier the drug was *not* reported as
 suspect, so those cases belong outside any attribution claim — they evidence
 exposure, not suspicion.
 
@@ -143,14 +167,42 @@ tiers.
 
 ### 3.5 Partial dates
 
-`fda_dt` is the calendar key: it has no nulls, whereas `event_dt` is ~59% null.
-Partial values (`YYYY0000`, `YYYYMM00`) are resolved to the first day of the
-known period and flagged, so the imputation is visible rather than silent.
+`fda_dt` is the calendar key: it has no nulls, whereas `event_dt` is 57.5% null
+(measured over the 321,944 analysable cases).
+It also has no partial values: none of the 351,600 loaded rows is anything but
+eight digits, and none carries a `00` month or day. The model therefore parses
+it directly and imputes nothing. Partial dates (`YYYY0000`, `YYYYMM00`) are a
+property of `event_dt`, which the model does not use.
 
 ### 3.6 Age normalisation
 
 `age` is meaningless without `age_cod`. Ages are converted to years using
 `data/external/age_units.csv` (DEC/YR/MON/WK/DY/HR), then banded.
+
+**Known defect: the band is wrong for 3,276 cases (1.0%).** The query that reads `age_units.csv` types `years_factor` as a
+whole number under the machine's Spanish locale, so `0.0833333333` (a month)
+became 833,333,333. Every age given in months, weeks, days or hours was
+multiplied by an absurd factor, exceeded the 120-year sanity cap and landed in
+`Sin edad`. Ages in years and decades — 193,292 of the 196,573 cases with a
+numeric age — are right.
+
+| `age_cod` | Cases | Band in the model | Should be |
+|---|---|---|---|
+| YR, DEC | 193,305 | correct | — |
+| MON, WK, DY, HR | 3,281 | `Sin edad` in 3,277 | 0-17: 73 · 18-39: 92 · 40-64: 1,266 · 65+: 1,845 |
+
+Nothing in the report uses age, so no published figure moves. The fix is one
+line in the `age_units` query — read the factor as a decimal with an explicit
+culture, as `dim_sensibilidad` already does:
+
+```
+Table.TransformColumnTypes(#"Encabezados promovidos", {{"years_factor", type number}}, "en-US")
+```
+
+It needs a refresh of `fact_caso`, which is the heaviest query of the model, so
+it has not been applied. Until it is, `grupo_edad` and `edad_anios` must not be
+used; both are hidden in the model. Same family as every other defect in this
+file: a plausible value (`Sin edad`), no error.
 
 ### 3.7 Pivoting outcomes
 
@@ -161,10 +213,55 @@ seriousness measures straightforward.
 
 ### 3.8 Merges with `data/external`
 
-Four lookups and one annotation table are merged in: `outcome_codes.csv`,
-`role_codes.csv`, `age_units.csv`, `report_source_codes.csv`,
-`reaction_category_map.csv`, plus `regulatory_milestones.csv` as the overlay on
-the temporal page. This is the **second data origin** the assignment rewards.
+Twelve of the thirteen files in `data/external` are read by the model:
+
+- as dimensions: `dim_molecula.csv`, `dim_indicacion.csv`, `country_iso.csv`
+  (`dim_pais`), `report_type_codes.csv` (`dim_notificador`),
+  `occupation_codes.csv` (`dim_ocupacion`), `role_codes.csv` (`dim_rol`);
+- merged into a query: `reaction_category_map.csv` (into `dim_reaccion`),
+  `age_units.csv` (into `fact_caso`), `outcome_codes.csv` (loaded as a query,
+  not used by any step that reaches the model);
+- as disconnected annotation tables: `regulatory_milestones.csv`,
+  `prac_actions.csv`, `deteccion_sensibilidad.csv`.
+
+`report_source_codes.csv` is **not** read: it decodes `rpsr`, which is not
+imported. This is the **second data origin** the assignment rewards.
+
+### 3.8b The reaction merge has to fill its own nulls
+
+`reaction_category_map.csv` covers 94.0% of reaction rows. The 2,281 terms that
+match no rule are **not in the file at all**, so the merge leaves them null — and
+what happens to those nulls decides the report's headline figure:
+
+| Unmatched terms grouped as | `Casos con ADR clínica` | `% solo error de producto` |
+|---|---|---|
+| `Reacción clínica` (**the declared convention**) | **266,078** | **16.1%** |
+| their own group, or left null | 256,478 | 16.8% |
+
+Neither reading raises an error. The report simply shows a different number.
+
+**Gate.** After merging, replace nulls with `categoria = "Sin clasificar"` and
+`grupo = "Reacción clínica"`, then confirm in the editor that `grupo` has **no
+nulls at all** before applying. Counting what cannot be classified as clinical is
+the conservative direction: it can only push cases *out* of "product-use error
+only", which is why 16.1% is a floor.
+
+Worth stating because the two are easy to confuse: unmatched terms are **6.0% of
+reaction rows but 12.5% of cases** (40,266 of 321,944). Row share is the wrong
+one to quote next to a visual that counts cases.
+
+### 3.8c `reac` repeats some (primaryid, pt) pairs
+
+**5,951 pairs occur more than once**, so 6,645 of the 877,933 reaction rows —
+0.76% — are exact duplicates of a term already recorded for that case, leaving
+**871,288** distinct pairs.
+
+`Reacciones` keeps `COUNTROWS`, and stays **877,933**: it is the FAERS row count
+and the figure the restore gate checks against. The duplication is declared
+rather than removed because its blast radius is one number. Every case measure
+counts with `DISTINCTCOUNT(fact_reaccion[primaryid])` or `COUNTROWS(fact_caso)`
+and is unaffected; the only measures that see the duplicates are `Reacciones` and
+`Reacciones por caso` (2.73 over rows, 2.71 over distinct pairs).
 
 ## 3.9 Scope decisions taken from the loaded data
 
@@ -172,7 +269,7 @@ Three properties of the 321,944 analysable cases shape what the report may claim
 
 ### The most frequent term is not an adverse reaction
 
-`Incorrect dose administered` (35,360 cases) outranks `Nausea` (35,048), and
+`Incorrect dose administered` (35,356 cases) outranks `Nausea` (35,022), and
 `Injection site pain` is third. By case:
 
 | Case reports | Cases | Share |
@@ -194,17 +291,44 @@ reaction is a **genuine adverse drug reaction** — the drug caused it. Once
 injection-site terms are separated into their own clinical category, the
 population of cases with no ADR at all is 51,802, not 87,257.
 
-The figure remains conservative: the 6.0% of unclassified rows count as clinical,
-so the true share can only be higher. This single number goes in the report, the
-DAX measures and the documento explicativo. In a self-injected drug class, with compounded
-semaglutide in the background, that is a safety finding in itself, not data
-noise.
+The figure remains conservative: the unclassified terms count as clinical (see
+the gate in §3.8b), so the true share can only be higher. 16.1% is a floor, not
+an estimate.
 
-**Decision:** the clinical analysis excludes
-`category = 'Product use and administration'` by default, applied as a
-**page-level hidden filter** on the analysis pages. The excluded 23.0% is *not*
-buried in a methods note: it gets its own visual on the executive summary and is
-discussed as a finding.
+**One figure, one definition.** 16.1% means *cases carrying a product-use error
+and no clinical reaction at all*. Earlier drafts of this file used the same
+number for a second, different quantity — the share of reaction volume the
+hidden filter removes — and the two are not comparable. Only the first is the
+finding; it is the only one that appears in the report, the DAX measures and the
+documento explicativo. If the excluded volume is mentioned at all, it is named
+differently and marked as a matter of method.
+
+**Decision:** the ranking of reaction terms excludes `grupo = 'Error de uso del
+producto'` by default, applied as a hidden filter **at visual level**. The report
+has six pages — 0 Portada · 1 Resumen · 2 Ruido · 3 Señal · 4 Contexto ·
+5 Detalle — and this is where each hidden filter sits in the report as built:
+
+| Page | Hidden filters | Why |
+|---|---|---|
+| 1 Resumen | visual level only: the year on the year-on-year KPI; each scatter carries its signal definition and the five molecules with volume | the KPIs are computed by measures that set their own filters |
+| **2 Ruido** | **visual level only**: the top-10 carries `grupo = "Reacción clínica"`, `categoria ≠ "Sin clasificar"` and a Top N; the reporter chart is capped at 2025Q4 | the noise *is* the object of study here; a bookmark pair swaps the top-10 for its unfiltered twin, which is what makes the hidden filter locatable |
+| **3 Señal** | **page level**: the five molecules with volume. Visual level: NAION terms and semaglutide on the detection curve | lixisenatide and albiglutide leave almost every cell not evaluable; they stay inside the class comparator because `ROR intra-clase` clears `dim_molecula` |
+| 4 Contexto | visual level only: milestones inside the window, complete years, 2026 | every measure on the page counts cases, which a reaction filter does not reach |
+| 5 Detalle | none — it is the drillthrough target | maximum granularity, nothing hidden |
+
+**The group filter is deliberately not a page filter anywhere.** The plan was to
+put it at page level on pages 3 and 4. On page 4 it would have been decorative —
+nothing there counts reactions. On page 3 it was worse than decorative: it
+intersected with the term lists inside the signal measures and removed
+*Intentional overdose* (a product-use error by this taxonomy) from the
+suicidality signal — **1,814 cases instead of 1,881**, four cells of the matrix
+off by up to 0.07, no error. It shipped to two review builds before the
+exported PDF was reconciled against the data. Details and the before/after
+table are in `dax_measures.md`; `docs/figures.toml` now carries the figure with
+1,814 named as a wrong value.
+
+The excluded volume is never buried in a methods note: **it is the headline of
+page 2**, discussed as a finding.
 
 ### Seriousness needs a declared denominator
 
@@ -223,22 +347,54 @@ earlier reading suggested a fall from 50% to 31.7%; that compared undeduplicated
 different quantities. **There is no decline to explain**, and no causal story
 should be written for one.
 
-**Who reports determines the rate.** Cross-sectionally the difference is large:
+**Who reports determines the rate.** Cross-sectionally the difference is large.
+**Population: the 321,944 analysable cases** — the same denominator as every other
+figure in this file:
 
-| `occp_cod` | Cases | % of total | With an outcome code |
+| `occp_cod` | Cases | % of 321,944 | With an outcome code |
 |---|---|---|---|
-| CN consumer | 223,135 | 69.2% | **22.3%** |
-| (null) | 45,910 | 14.2% | 27.1% |
-| MD physician | 24,899 | 7.7% | **68.9%** |
-| HP health professional | 17,914 | 5.6% | 54.0% |
-| PH pharmacist | 8,544 | 2.7% | 68.8% |
-| LW lawyer | 1,956 | 0.6% | **99.0%** |
+| CN consumer | 222,930 | 69.2% | **22.3%** |
+| (null) | 45,896 | 14.3% | 27.1% |
+| MD physician | 24,836 | 7.7% | **68.8%** |
+| HP health professional | 17,810 | 5.5% | 53.8% |
+| PH pharmacist | 8,526 | 2.6% | 68.8% |
+| LW lawyer | 1,946 | 0.6% | **99.0%** |
+| **Total** | **321,944** | 100% | |
 
 A physician report is three times more likely to carry an outcome code than a
 consumer report, and 69.2% of cases come from consumers — so the headline
 seriousness rate is driven by **who reports**, not by the drug. `LW` at 99.0% is
 pure selection effect: litigation-sourced reports are almost all serious-outcome,
 and must not be read as a risk signal.
+
+**An earlier version of this table was computed before the deleted-case
+anti-join**: its case column summed to 322,358 — Gate 1, not Gate 2 — so it
+carried the 414 cases the FDA had withdrawn. The shares barely moved, because the
+414 distribute roughly proportionally: the consumer share was 69.2% then and is
+69.2% now. **The counts were wrong and the share was right by compensation**,
+which is precisely the failure mode this project treats as dangerous — it looked
+correct. Every population in this file now names itself in the table header.
+
+**A second population exists and is not interchangeable with this one.** Analysis
+by `occp_cod` is only valid through 2025Q4 (below), and within that capped window
+of **253,841 cases** the consumer share is **80.9%**, not 69.2% — because the
+2026 quarters are 87% null on this field and those nulls sit outside the capped
+set. Any visual restricted to 2025Q4 carries **253,841** in its header:
+
+| `occp_cod` | Cases | % of 253,841 | With an outcome code |
+|---|---|---|---|
+| CN consumer | 205,289 | **80.9%** | 21.9% |
+| MD physician | 20,244 | 8.0% | 67.3% |
+| HP health professional | 16,774 | 6.6% | 53.8% |
+| PH pharmacist | 6,920 | 2.7% | 65.2% |
+| (null) | 3,842 | 1.5% | 50.6% |
+| LW lawyer | 772 | 0.3% | 98.2% |
+| **Total** | **253,841** | 100% | |
+
+The report quotes the **full-window 69.2%**, because it is the population of
+every other figure and one denominator is worth more than the more striking
+number. The 80.9% appears only inside the capped visual, with its denominator in
+the header.
 
 That said, the mix does **not** explain the quarter-to-quarter variation: the
 Pearson correlation between consumer share and outcome coverage across the 22
@@ -306,10 +462,89 @@ diabetes-versus-weight axis into a slicer on the case dimension.
 real indication over "unknown", then alphabetical. Deterministic across refreshes,
 and it keeps the informative value when a case carries both.
 
-Grouped over all 321,944 cases: Indicación desconocida 149,057 · Diabetes 80,411 ·
-Control de peso 54,858 · Sin indicación registrada 29,615 · Otra indicación 8,003.
 The join back is **left outer**, or the 29,615 cases with no indication for the
 principal molecule would be dropped.
+
+**The `indi_pt` → `grupo_indicacion` rule, written down.** This was the one
+transformation in the project with a figure but no definition, which is why its
+numbers could not be reproduced. Applied in order over the 635 distinct
+indication terms of the principal molecule, **first match wins**, on
+`upper(indi_pt)`:
+
+| # | Group | Matches |
+|---|---|---|
+| 1 | `Indicación desconocida` | `UNKNOWN INDICATION` |
+| 2 | `Sin indicación registrada` | `HYPOGLYC` |
+| 3 | `Diabetes` | `DIABET` |
+| 4 | `Disglucemia / prediabetes` | `GLUCOSE TOLERANCE`, `IMPAIRED FASTING GLUCOSE`, `INSULIN RESISTANCE`, `GLYCOSYLATED HAEMOGLOBIN`, `HBA1C`, `HYPERGLYC` |
+| 5 | `Diabetes` | `BLOOD GLUCOSE`, `GLYCAEMI`, `GLYCEMI` |
+| 6 | `Control de peso` | `WEIGHT`, `OBESIT`, `OVERWEIGHT` |
+| 7 | `Otra indicación` | anything else |
+| — | `Sin indicación registrada` | no `indi` row at the principal molecule's `drug_seq` |
+
+Order carries meaning at three points. Rule 2 precedes the glycaemia rules or
+`Hypoglycaemia` would be read as diabetes through `GLYCAEMI`. Rule 4 precedes
+rule 5 for the same reason with `Hyperglycaemia`. Rule 3 precedes rule 4 so that
+`Diabetic nephropathy` is diabetes rather than dysglycaemia.
+
+### The six groups — the unit is CASES, not rows
+
+This is the only version of this table. It goes to the report, to
+`data/external/dim_indicacion.csv` and to the documento explicativo. A case is
+assigned exactly one group, from its tie-broken indication term, so the column
+sums to the full case count.
+
+| Group | Cases | Share |
+|---|---|---|
+| Indicación desconocida | 149,057 | 46.3% |
+| Diabetes | **76,698** | 23.8% |
+| Control de peso | **54,858** | 17.0% |
+| Sin indicación registrada | 29,660 | 9.2% |
+| **Disglucemia / prediabetes** | **5,895** | **1.8%** |
+| Otra indicación | 5,776 | 1.8% |
+| **Total** | **321,944** | 100% |
+
+Row counts are a different quantity and are not interchangeable with these:
+`Glucose tolerance impaired` is 4,015 rows but 3,916 cases, because a case can
+carry the same term more than once.
+
+### Why prediabetes is its own group
+
+`Glucose tolerance impaired`, `Insulin resistance`, raised `Glycosylated
+haemoglobin` and `Hyperglycaemia` are **not diabetes**: impaired glucose
+tolerance is a distinct diagnostic category, insulin resistance is a metabolic
+state that also appears in obesity and polycystic ovary syndrome, and the other
+two are a laboratory finding and a sign. Calling them diabetes in a
+pharmacovigilance study *of antidiabetics* is the kind of imprecision a
+clinically trained marker notices.
+
+Folding them into `Otra indicación` would hide them just as effectively. Those
+5,895 cases are **GLP-1 use outside both approved indications**, which is the
+phenomenon the recent literature on this class is about, so they get their own
+group. It is 1.8% of cases, and it is visible.
+
+Distribution, against each molecule's share of all cases: **Semaglutida 34.8% of
+dysglycaemia use against 28.4% of all cases**, Tirzepatida 51.3% against 49.6%,
+Dulaglutida 8.8% against 15.1%. The off-label glycaemic use leans towards the
+weight-channel molecules and away from dulaglutide, though only semaglutide
+moves by more than a couple of points — a modest enrichment, not a reversal.
+
+Hypoglycaemia terms (45 cases) are **not** an indication: a GLP-1 is not
+prescribed for low blood sugar, so the value is either a glycaemic event in a
+diabetic patient or the reporter confusing indication with adverse reaction.
+They join `Sin indicación registrada`, which therefore means *no interpretable
+indication* rather than strictly *no row* — 45 of its 29,660 cases do have an
+`indi` row.
+
+### A second regex ordering defect, after the injection-site one
+
+The rule above uses `DIABET`, not `DIABETES`. An earlier draft used the longer
+form and silently lost every term spelled `Diabetic *` — nephropathy, neuropathy,
+retinopathy, ketoacidosis, gastroparesis, 50 cases in all — into a bucket that
+was not diabetes. Same failure mode as the injection-site rule in §4: a pattern
+that looked complete, produced a plausible number, and raised nothing. Both were
+found by reproducing a documented figure and failing to match it, which is the
+argument for every figure in this file carrying the query that produced it.
 
 ## 3.10 Verification gates for the Power Query build
 
@@ -357,15 +592,27 @@ database either way.
 
 ## 3.12 Indication is a modelled dimension
 
-`indi` covers **97.2%** of cases and carries what the drug was taken for: type 2
-diabetes (66,718) against weight control (53,181) — the Ozempic/Wegovy split, and
-the cross-dimension axis the report is built on. It is imported. `ther` (42.1%)
-and `rpsr` (3.2%) are not modelled: neither sustains a dimension.
+`indi` carries what the drug was taken for, and it is the cross-dimension axis
+the report is built on: **diabetes 76,698** against **weight control 54,858**,
+with **dysglycaemia/prediabetes 5,895** as the off-label third — the
+Ozempic/Wegovy split. It is imported. `ther` (42.1%) and
+`rpsr` (3.2%) are not modelled: neither sustains a dimension.
 
-**56% of cases record "Product used for unknown indication"** (180,624). Shown as
-its own category and never filtered away — that more than half of reports do not
-state why the drug was being taken is itself a measure of spontaneous-reporting
-quality, consistent with 69.2% of cases coming from consumers.
+Two coverage figures, because they answer different questions and an earlier
+draft of this file mixed them:
+
+| | Cases | Share |
+|---|---|---|
+| Any `indi` row at all | 313,029 | **97.2%** — why the table is worth importing |
+| An `indi` row at the **principal molecule's** `drug_seq` | 292,329 | 90.8% — what the dimension actually resolves |
+| `Product used for unknown indication` at the principal molecule | 149,057 | **46.3%** |
+| `Product used for unknown indication` at any `drug_seq` | 165,944 | 51.5% |
+
+**Nearly one case in two does not record why the drug was being taken.** Shown as
+its own category and never filtered away — that is itself a measure of
+spontaneous-reporting quality, consistent with 69.2% of cases coming from
+consumers. (An earlier draft put this at "56%, 180,624 cases", which matches
+neither reading.)
 
 ## 4. Provenance and limitations
 
@@ -386,8 +633,38 @@ quality, consistent with 69.2% of cases coming from consumers.
   to read the dates by scraping the approval-letter PDFs produced
   `November 6, 2023` for Zepbound — an extraction artefact, not a second FDA
   source, which is why the structured field is used instead of the PDFs.
-  - *Still to add, deliberately absent until verified:* EMA authorisation dates,
-    and the 2025 NAION labelling change. No verifiable URL, no row.
+  - *Still to add, deliberately absent until verified:* EMA marketing
+    authorisation dates. No verifiable URL, no row.
+- **EMA actions are a second file with a second rule.** Regulatory *actions* by
+  the EMA are not approvals and do not have a Drugs@FDA application, so they live
+  in `data/external/prac_actions.csv` rather than being forced into the FDA
+  file's schema. One rule per agency, and both written down:
+
+  > **EMA** → the **publication date of the EMA communication** that reports the
+  > PRAC outcome, with its permanent `ema.europa.eu/en/news/` URL in
+  > `source_url`. Each row also records `action_type`
+  > (`review_started` / `review_concluded`), because the two dates answer
+  > different questions and only the first is a conservative comparator.
+
+  Two rows today, both on semaglutide and NAION: the PRAC **opened** its review
+  on **2025-01-17** and **concluded** on **2025-06-06**, recommending that the
+  product information add NAION as a *very rare* side effect.
+
+- **The FDA route does not support the NAION claim, and this is recorded so that
+  nobody retries it.** Checked directly against openFDA:
+  - `drug/label` returns **no mention of NAION, ischaemic optic neuropathy or
+    optic neuropathy** in any current US label version for Ozempic, including one
+    with `effective_time` in 2026.
+  - `drug/drugsfda` does show a near-simultaneous approved **labelling**
+    supplement across all three semaglutide products — Ozempic SUPPL-35 and
+    SUPPL-37 and Wegovy SUPPL-26 on **2025-10-14**, Rybelsus SUPPL-28 and
+    SUPPL-29 on **2025-10-17** — which has the shape of a class-wide safety
+    labelling change. **But the endpoint does not say what changed**, and
+    attributing those supplements to NAION without a source that states it would
+    be exactly the invented-but-plausible date this rule exists to prevent.
+
+  So the comparison the report makes is against the **EMA** action, not a US
+  labelling change, and it says so on the page.
 - **`reaction_category_map.csv` is NOT MedDRA.** It is a hand-built clinical
   grouping over the most frequent preferred terms. MedDRA's hierarchy is
   licensed and cannot be redistributed here, so no MedDRA level is reproduced
@@ -433,6 +710,15 @@ quality, consistent with 69.2% of cases coming from consumers.
     of biliary disease rather than a neutral procedure.
   - `Flushing` rejoined `Hot flush` in *Systemic*: a benign flush next to
     myocardial infarction dilutes a category meant to carry serious signal.
+  - The injection-site rule ran **after** the bleeding rules, so the unanchored
+    `(haemorrhage|bleed|ecchymos|haematoma|thrombocytopen)` catch-all claimed
+    seven terms first — including `Injection site haemorrhage`, 9,492 rows and
+    the 9th most reported clinical term, which sat in *Sistémica y otras*. The
+    rule now runs before the bleeding block; its `^` anchor is what makes that
+    safe, since it can only match terms that *begin* with a site word. Effect,
+    and the gate for it: *Reacción en el punto de inyección* 61,130 → **70,766**
+    rows, *Sistémica y otras* 183,068 → **173,432**, every other category
+    unchanged, and no term crossing a `grupo` boundary — so 16.1% did not move.
 
   **Validation is per category, not global.** An earlier review covered the 307
   terms carrying 80% of all rows, which validated Gastrointestinal well and left
@@ -446,16 +732,18 @@ quality, consistent with 69.2% of cases coming from consumers.
   matching no rule surface as **Sin clasificar**, shown as its own category
   rather than hidden.
 
-  It carries **two levels**, because 17 categories make an unreadable legend but
-  a useful detail axis:
-  - `category` — 8 values, used in legends and on the executive page
-  - `category_detail` — the 17 original values, used on the detail page and in
-    drillthrough
+  It carries **two levels**, and an earlier draft of this file described them as
+  8 categories over 17 — a design that was never materialised. The shipped map
+  has:
+  - `categoria` — the **14** values above, used on the cross-analysis and detail
+    pages and in drillthrough;
+  - `grupo` — **3** values (`Reacción clínica`, `Error de uso del producto`,
+    `No informativo / desenlace`), which is what the hidden filter and the
+    16.1% measures act on.
 
-  The 8 keep every clinically interesting signal as its own slice and collapse
-  only the background: `Gastrointestinal`, `Gastrointestinal motility`,
-  `Pancreatobiliary`, `Thyroid`, `Ophthalmic`, `Neuropsychiatric`,
-  `Systemic and other`, `Product use and administration`.
+  14 is already too many for a legend, which is why the executive page ranks
+  **preferred terms**, not categories — and why the categorical rule in
+  `brand_application.md` puts categories on an axis rather than into colour.
 
   **Two groupings are deliberate editorial choices and should be defended as
   such.** `Gastrointestinal motility` is split out from `Gastrointestinal`
@@ -480,3 +768,37 @@ quality, consistent with 69.2% of cases coming from consumers.
 - **FAERS counts reports, not patients, and is not denominated.** Report volume
   tracks prescribing and media attention as much as risk. No incidence or causal
   claim can be made from these data — only relative reporting patterns.
+- **Selection is by text, and misses misspellings.** A case enters when a GLP-1
+  molecule or brand name appears in `prod_ai` or `drugname`. In the one quarter
+  still in staging (2026q2), seven cases were left out because the name was
+  misspelt with `prod_ai` empty (MONJAURO, MOUNJARNO, MOUNJAURO, MONJURO,
+  MOUNJARA, LARAGLUTIDE). The other 21 quarters cannot be measured without
+  downloading them again.
+- **Deduplication happens after selection.** The latest version of a case is
+  chosen among the versions *that matched the GLP-1 pattern*. If a later version
+  drops the GLP-1 drug, the earlier one survives as if it were the latest. Five
+  such cases are confirmed in 2026q2 (caseid 18265723, 23609981, 24216616,
+  25238865, 25853447); again, the other quarters cannot be measured from what is
+  stored. This is a real exception to invariant 3 and it is small, not zero.
+- **Five bleeding terms are unclassified by a rule that meant to catch them.**
+  In `scripts/build_reaction_map.py` the alternatives `melaena`,
+  `haematemesis`, `haematochezia`, `epistaxis` and `haematuria` sit inside a
+  pattern that also requires "haemorrhage" or "bleed" to follow, so the bare
+  terms never match and fall into `Sin clasificar`: 1,487 reaction rows over
+  1,477 cases. Simulated on the model's data, classifying them moves coverage
+  from 94.0% to 94.2%, the cases with an unclassified term from 40,266 to
+  39,201, and one cell of the signal matrix by 0.01 (Exenatida × Tiroidea, 1.54
+  to 1.55); 16.1% and the two headline signals do not move. **Not fixed**: the
+  map in the repository is byte-for-byte the map the model loaded, and changing
+  one without refreshing the other would break that.
+- **The thyroid boxed warning is not class-wide, and the source is recorded.**
+  openFDA `drug/label`, consulted 2026-12-30
+  (`https://api.fda.gov/drug/label.json?search=openfda.brand_name:"<brand>"`):
+  the boxed warning *Risk of thyroid C-cell tumors* is on the current US labels
+  of liraglutide (Victoza, Saxenda, Xultophy), semaglutide (Ozempic, Wegovy,
+  Rybelsus), dulaglutide (Trulicity) and tirzepatide (Mounjaro, Zepbound). It is
+  **not** on Byetta (exenatide) or Soliqua (lixisenatide); Bydureon and Adlyxin
+  returned no label. So the report says the warning on liraglutide is shared
+  with three other molecules — which is why that coincidence supports the
+  thyroid signal less than the PRAC review supports the NAION one — and never
+  that it is common to the class.
