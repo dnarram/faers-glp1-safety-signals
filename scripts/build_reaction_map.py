@@ -19,13 +19,23 @@ The audit that produced the reviewed list is docs/reaction_category_review.md.
 from __future__ import annotations
 
 import csv
+import os
 import pathlib
 import re
 import subprocess
+import sys
 
+# The anti-join is NOT EXISTS, matching sql/06_ids_validos.sql -- the one
+# canonical form of the surviving-case set. An earlier version used
+# `caseid NOT IN (SELECT caseid FROM deleted_cases)`, which is NULL-unsafe: a
+# single NULL caseid on the right makes the whole predicate UNKNOWN and the query
+# returns zero rows, with no error. There are no NULLs today (checked), so both
+# forms agree at 321,944 -- which is exactly why the trap would have survived
+# unnoticed until a future quarter shipped one.
 Q = """WITH survivors AS (SELECT DISTINCT ON (caseid) primaryid, caseid FROM faers_glp1.demo
  ORDER BY caseid, nullif(regexp_replace(caseversion,'\\D','','g'),'')::int DESC NULLS LAST),
-a AS (SELECT s.primaryid FROM survivors s WHERE s.caseid NOT IN (SELECT DISTINCT caseid FROM faers_glp1.deleted_cases))
+a AS (SELECT s.primaryid FROM survivors s
+      WHERE NOT EXISTS (SELECT 1 FROM faers_glp1.deleted_cases d WHERE d.caseid = s.caseid))
 SELECT rc.pt, count(*) FROM faers_glp1.reac rc JOIN a USING (primaryid) GROUP BY 1 ORDER BY 2 DESC"""
 
 # category -> (Spanish label, coarse group, is a GLP-1 signal of interest)
@@ -152,7 +162,7 @@ _review(
     "Product use issue",
 )
 
-# The fourteen terms that matched no rule.
+# The ten terms that matched no rule.
 _review(
     "Systemic and other",
     "Wheezing",
@@ -177,6 +187,19 @@ RULES: list[tuple[str, str]] = [
         "Non-informative",
         r"^(death|died|sudden death|no adverse|unevaluable|ill-defined|disease progress|therapy (interrupt|cessation|change|non)|treatment (failure|noncompliance)|hospitalis|disabilit|general physical health)",
     ),
+    # Local injection-site reactions are genuine ADRs, and are kept apart both
+    # from medication errors and from the bleeding rules below. The `^` anchor is
+    # what makes it safe to place this first: it can only claim terms that *begin*
+    # with a site word, so the anatomical bleeding rules keep everything else.
+    # Placed after the bleeding block, it lost seven terms to the unanchored
+    # catch-all further down -- including `Injection site haemorrhage` (9,492 rows,
+    # the 9th most reported clinical term), which landed in Systemic and other.
+    # It must also precede the error rule, which matches "site" as well; the
+    # reviewed layer already claims "Product administered at inappropriate site".
+    (
+        "Injection site reaction",
+        r"^(injection|application|infusion|implant|vaccination|instillation) site",
+    ),
     # Bleeding is routed by anatomical site BEFORE the cardiovascular rule can
     # claim it: matching "haemorrhage" alone had put vaginal, rectal and
     # cerebral bleeds into Cardiovascular (140 terms, 3,721 rows).
@@ -198,14 +221,6 @@ RULES: list[tuple[str, str]] = [
         r"^(haemorrhage|bleeding|internal haemorrhage|haematoma|ecchymosis|contusion|bruis|petechia|purpura|thrombocytopenia|blood loss)",
     ),
     ("Systemic and other", r"(haemorrhage|bleed|ecchymos|haematoma|thrombocytopen)"),
-    # Local injection-site reactions are genuine ADRs and are kept apart from
-    # medication errors. This must precede the error rule, which also matches
-    # "site" -- but "Product administered at inappropriate site" is reviewed
-    # above as an error, so the anchor here is deliberate.
-    (
-        "Injection site reaction",
-        r"^(injection|application|infusion|implant|vaccination|instillation) site",
-    ),
     (
         "Lack of efficacy",
         r"(drug ineffective|therapeutic response|therapeutic product effect|product effect|drug effect|efficacy|lack of effect|no therapeutic response)",
@@ -261,12 +276,25 @@ RULES: list[tuple[str, str]] = [
 
 
 def rows_from_db() -> list[tuple[str, int]]:
-    out = subprocess.run(
-        ["psql", "-d", "faers", "-tAF\t", "-c", Q], capture_output=True, text=True
-    ).stdout
+    # PGDSN, not a hardcoded database name: the project requires every
+    # database-touching step to honour it, and a wrong database would silently
+    # produce a different -- but perfectly plausible -- map.
+    dsn = os.environ.get("PGDSN")
+    if not dsn:
+        sys.exit("PGDSN is not set; refusing to guess the database")
+    # check=True is not optional here. Without it a failed query returns an
+    # empty stdout, which parses to zero rows, which rebuilds the map as a
+    # header line and only then raises ZeroDivisionError -- after the file has
+    # already been destroyed.
+    proc = subprocess.run(
+        ["psql", dsn, "-tAF\t", "-c", Q],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
     return [
         (line.rsplit("\t", 1)[0], int(line.rsplit("\t", 1)[1]))
-        for line in out.strip().split("\n")
+        for line in proc.stdout.strip().split("\n")
         if line.strip()
     ]
 
@@ -285,6 +313,10 @@ def main() -> None:
     src = pathlib.Path("data/external/reaction_category_map.csv")
     rows = rows_from_db()
     total = sum(n for _, n in rows)
+    # Validate before the destination is opened for writing. The old order
+    # truncated a 6,116-term map first and complained afterwards.
+    if not rows or total <= 0:
+        sys.exit(f"query returned {len(rows)} rows / {total} reaction rows; not writing {src}")
     out: list[dict[str, str]] = []
     cov = 0
     hits: dict[str, int] = {}

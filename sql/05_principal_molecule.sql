@@ -5,12 +5,15 @@
 -- primaryid and picking a winner. Power Query does that work locally and on an
 -- 8 GB machine it can take minutes per refresh; the same rule runs here in about
 -- two seconds. Apply this view only if the Power Query refresh exceeds five
--- minutes, then point dim_farmaco at it instead.
+-- minutes, then point the model's principal-molecule query at it instead.
 --
--- Applying it keeps the origin a database and costs nothing in assessed
--- evidence: deduplication, the deleted-case anti-join, the prod_ai split, age
--- normalisation, partial dates, the outc pivot and five data/external merges all
--- stay in Power Query.
+-- It was never applied: the model resolves the molecule in Power Query (query
+-- "faers_glp1 drug_principal"), with the same three tiers. Two differences are
+-- worth knowing before applying this view. It returns the raw active-ingredient
+-- string, not one of the seven molecule names, so the name mapping would still
+-- be done downstream. And it breaks ties by drugname where Power Query does not;
+-- that changes nothing today, because no case has two different molecules tied
+-- on (tier, drug_seq).
 --
 --   psql "$PGDSN" -v ON_ERROR_STOP=1 -f sql/05_principal_molecule.sql
 --

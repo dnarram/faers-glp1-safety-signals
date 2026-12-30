@@ -1,6 +1,7 @@
 grupo_indicacion,descripcion,es_indicacion_util,orden
-Diabetes,Diabetes tipo 2 y control glucémico,TRUE,1
+Diabetes,Diabetes diagnosticada y sus complicaciones,TRUE,1
 Control de peso,Obesidad y control crónico del peso,TRUE,2
-Otra indicación,Otra indicación registrada,TRUE,3
-Indicación desconocida,"El notificador indicó ""unknown indication""",FALSE,4
-Sin indicación registrada,No consta indicación para la molécula principal,FALSE,5
+Disglucemia / prediabetes,"Intolerancia a la glucosa, resistencia a la insulina y HbA1c alterada: uso fuera de las dos indicaciones aprobadas",TRUE,3
+Otra indicación,Otra indicación registrada,TRUE,4
+Indicación desconocida,"El notificador indicó ""unknown indication""",FALSE,5
+Sin indicación registrada,No consta indicación interpretable para la molécula principal,FALSE,6

@@ -361,7 +361,7 @@ Application site erosion,Injection site reaction,Reacción en el punto de inyecc
 Application site erythema,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
 Application site exfoliation,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
 Application site extravasation,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
-Application site haemorrhage,Systemic and other,Sistémica y otras,Clinical reaction,Reacción clínica,FALSE,regla
+Application site haemorrhage,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
 Application site hypersensitivity,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
 Application site hypoaesthesia,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
 Application site irritation,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
@@ -2790,8 +2790,8 @@ Implant site abscess,Injection site reaction,Reacción en el punto de inyección
 Implant site bruising,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
 Implant site cellulitis,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
 Implant site extravasation,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
-Implant site haematoma,Systemic and other,Sistémica y otras,Clinical reaction,Reacción clínica,FALSE,regla
-Implant site haemorrhage,Systemic and other,Sistémica y otras,Clinical reaction,Reacción clínica,FALSE,regla
+Implant site haematoma,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
+Implant site haemorrhage,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
 Implant site infection,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
 Implant site nerve injury,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
 Implant site pain,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
@@ -2892,8 +2892,8 @@ Infusion site discolouration,Injection site reaction,Reacción en el punto de in
 Infusion site discomfort,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
 Infusion site erythema,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
 Infusion site extravasation,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
-Infusion site haematoma,Systemic and other,Sistémica y otras,Clinical reaction,Reacción clínica,FALSE,regla
-Infusion site haemorrhage,Systemic and other,Sistémica y otras,Clinical reaction,Reacción clínica,FALSE,regla
+Infusion site haematoma,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
+Infusion site haemorrhage,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
 Infusion site hypersensitivity,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
 Infusion site hypoaesthesia,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
 Infusion site induration,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
@@ -2947,8 +2947,8 @@ Injection site erythema,Injection site reaction,Reacción en el punto de inyecci
 Injection site exfoliation,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
 Injection site extravasation,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
 Injection site fibrosis,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
-Injection site haematoma,Systemic and other,Sistémica y otras,Clinical reaction,Reacción clínica,FALSE,regla
-Injection site haemorrhage,Systemic and other,Sistémica y otras,Clinical reaction,Reacción clínica,FALSE,regla
+Injection site haematoma,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
+Injection site haemorrhage,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
 Injection site hyperaesthesia,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
 Injection site hypersensitivity,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla
 Injection site hypertrophy,Injection site reaction,Reacción en el punto de inyección,Clinical reaction,Reacción clínica,FALSE,regla

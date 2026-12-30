@@ -1,0 +1,5 @@
+umbral_min_casos,trimestre_cruce,casos_acumulados,ror,ic95_inferior,trimestres_antes_prac,es_el_citado
+3,2023Q1,4,5.63,1.03,8,FALSE
+5,2023Q3,5,6.87,1.33,6,TRUE
+10,2024Q2,11,11.02,3.08,3,FALSE
+20,2024Q3,45,20.49,8.74,2,FALSE
