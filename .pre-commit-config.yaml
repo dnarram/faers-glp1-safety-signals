@@ -19,6 +19,9 @@ repos:
       # is ever edited carelessly.
       - id: check-added-large-files
         args: [--maxkb=5120]
+        # The published report carries its imported data and is the one large
+        # file that belongs in the repository.
+        exclude: ^report/.*\.pbix$
       - id: detect-private-key
 
   # --- Python: format + lint ------------------------------------------------
@@ -62,3 +65,16 @@ repos:
     rev: v8.30.0
     hooks:
       - id: gitleaks
+
+  # Figure integrity, without a database: the derived figures must follow from
+  # their own published inputs, and the arithmetic identities must close. This
+  # is the layer that would have caught the reporter-occupation table being
+  # computed against the pre-anti-join population.
+  - repo: local
+    hooks:
+      - id: verify-figures-offline
+        name: verify documented figures (offline)
+        entry: uv run python scripts/verify_figures.py --offline
+        language: system
+        pass_filenames: false
+        files: ^(docs/.*\.md|docs/figures\.toml|data/external/.*\.csv)$

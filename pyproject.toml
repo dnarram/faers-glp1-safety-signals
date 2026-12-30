@@ -57,7 +57,11 @@ quote-style = "double"
 # --- mypy -------------------------------------------------------------------
 [tool.mypy]
 python_version = "3.12"
-files = ["src", "scripts", "tests"]
+# Tests are exempt from annotations (docs/invariants.md), so they are not in
+# scope. An override on "tests.*" was tried and matched nothing -- tests/ is not
+# a package -- which left a bare `mypy` failing with 49 errors while the
+# documented `mypy src scripts` passed.
+files = ["src", "scripts"]
 strict = false
 warn_unused_ignores = true
 warn_redundant_casts = true
@@ -65,13 +69,6 @@ warn_unreachable = true
 disallow_untyped_defs = true
 no_implicit_optional = true
 
-[[tool.mypy.overrides]]
-# Tests favour readability over annotation completeness. mypy only accepts
-# fully-qualified module patterns here, so the bare-path spelling pre-commit
-# would produce cannot be matched; the hook is scoped to src/ and scripts/
-# instead (see .pre-commit-config.yaml).
-module = ["tests.*"]
-disallow_untyped_defs = false
 
 # --- pytest -----------------------------------------------------------------
 [tool.pytest.ini_options]

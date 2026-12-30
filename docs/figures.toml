@@ -1,0 +1,709 @@
+# Figure manifest.
+#
+# Every load-bearing figure in docs/ is declared here with the query that
+# produces it. The project's failure mode is a wrong number instead of an error,
+# so a figure with no derivation is treated as broken even when it looks right.
+#
+#   uv run scripts/verify_figures.py --all       # needs PGDSN
+#   uv run scripts/verify_figures.py --offline   # coverage + identity, no DB
+#
+# Fields:
+#   value       what the docs say
+#   population  which case set the figure is counted over. Enforced: a derived
+#               figure that divides must use figures of its own population (the
+#               rule that catches a share of a pre-anti-join count over the
+#               post-anti-join total). Differences are exempt: a funnel subtracts
+#               one population from another by definition.
+#   written_as  every rendering that must resolve to this figure -- English
+#               "321,944" and Spanish "321.944" are the same number
+#   appears_in  the documents that carry it. Enforced both ways it can be: the
+#               document must exist and must still contain one of the renderings.
+#               Not enforced: that the document carries no OTHER number -- the
+#               coverage section lists those as advice only.
+#   wrong_if    value -> what it means; turns a mismatch into a diagnosis
+#   gate        which build phase can first produce it
+#   sql         SELECT only; {analysable} expands to the canonical CTE
+#   derived     a Python expression over other ids, for published roundings
+#
+# A note that cost four failures on this harness's first run: faers_glp1.demo
+# holds four primaryid twice, because the FDA republished unchanged case
+# versions in consecutive quarters. Any figure that joins demo must therefore
+# count DISTINCT primaryid -- a plain count(*) is four too many, which is small
+# enough to look right.
+
+[meta]
+# The canonical analysable-case CTE lives in src/faers_glp1/figures.py
+# (ANALYSABLE_CTE) and is what {analysable} expands to. sql/06_ids_validos.sql
+# states the same rule as a view; nothing here reads that file.
+
+[meta.locales]
+"docs/*.md" = "en"
+
+# --- the deduplication funnel -------------------------------------------------
+
+[[figure]]
+id = "cases.staged"
+value = 351600
+population = "staged"
+gate = 0
+written_as = ["351,600", "351.600"]
+appears_in = ["docs/transformations.md"]
+sql = "SELECT count(*) FROM faers_glp1.demo"
+
+[[figure]]
+id = "cases.distinct_primaryid"
+value = 351596
+population = "staged"
+gate = 0
+written_as = ["351,596", "351.596"]
+appears_in = ["docs/transformations.md"]
+sql = "SELECT count(DISTINCT primaryid) FROM faers_glp1.demo"
+
+[[figure]]
+id = "cases.dedup"
+value = 322358
+population = "survivors"
+gate = 1
+written_as = ["322,358", "322.358"]
+appears_in = ["docs/transformations.md"]
+wrong_if = [
+  { value = 351600, means = "Remove Duplicates was not applied" },
+  { value = 351596, means = "deduplicated on primaryid instead of caseid" },
+]
+sql = """
+SELECT count(*) FROM (
+  SELECT DISTINCT ON (caseid) primaryid FROM faers_glp1.demo
+  ORDER BY caseid, nullif(regexp_replace(caseversion,'\\D','','g'),'')::int DESC NULLS LAST
+) s
+"""
+
+[[figure]]
+id = "cases.analysable"
+value = 321944
+population = "analysable"
+gate = 2
+written_as = ["321,944", "321.944"]
+appears_in = [
+  "docs/report_pages.md",
+  "docs/transformations.md",
+  "docs/dax_measures.md",
+]
+wrong_if = [
+  { value = 322358, means = "the join was Left Outer, not Left Anti" },
+  { value = 351600, means = "dedup did not apply either" },
+]
+sql = "{analysable} SELECT count(*) FROM analysable"
+
+[[figure]]
+id = "cases.removed_by_dedup"
+value = 29238
+population = "staged"
+gate = 1
+written_as = ["29,238", "29.238"]
+appears_in = ["docs/transformations.md"]
+derived = "cases.distinct_primaryid - cases.dedup"
+
+[[figure]]
+id = "cases.deleted"
+value = 414
+population = "survivors"
+gate = 2
+written_as = ["414"]
+appears_in = ["docs/transformations.md"]
+derived = "cases.dedup - cases.analysable"
+
+[[figure]]
+id = "deleted.caseid_nulls"
+value = 0
+population = "staged"
+gate = 0
+written_as = ["0"]
+appears_in = ["docs/transformations.md"]
+# Closes the NOT IN / NOT EXISTS question: a single NULL here would make the
+# NULL-unsafe form return zero surviving cases with no error at all.
+sql = "SELECT count(*) FROM faers_glp1.deleted_cases WHERE caseid IS NULL"
+
+# --- reactions ----------------------------------------------------------------
+
+[[figure]]
+id = "reactions.rows"
+value = 877933
+population = "analysable"
+gate = 4
+written_as = ["877,933", "877.933"]
+appears_in = ["docs/report_pages.md", "docs/transformations.md", "docs/dax_measures.md"]
+wrong_if = [
+  { value = 1038542, means = "the fact tables were not restricted; every reaction count inflated by 18%" },
+]
+sql = "{analysable} SELECT count(*) FROM faers_glp1.reac r JOIN analysable a USING (primaryid)"
+
+[[figure]]
+id = "reactions.distinct_pairs"
+value = 871288
+population = "analysable"
+gate = 4
+written_as = ["871,288", "871.288"]
+appears_in = ["docs/transformations.md"]
+sql = """
+{analysable}
+SELECT count(*) FROM (
+  SELECT DISTINCT r.primaryid, r.pt
+  FROM faers_glp1.reac r JOIN analysable a ON a.primaryid = r.primaryid
+) t
+"""
+
+[[figure]]
+id = "reactions.repeated_pairs"
+value = 5951
+population = "analysable"
+gate = 4
+written_as = ["5,951", "5.951"]
+appears_in = ["docs/transformations.md"]
+sql = """
+{analysable}
+SELECT count(*) FROM (
+  SELECT r.primaryid, r.pt FROM faers_glp1.reac r JOIN analysable a ON a.primaryid = r.primaryid
+  GROUP BY 1, 2 HAVING count(*) > 1
+) t
+"""
+
+[[figure]]
+id = "reactions.per_case"
+value = 2.73
+tolerance = 0.005
+population = "analysable"
+gate = 4
+written_as = ["2.73", "2,73"]
+appears_in = ["docs/report_pages.md", "docs/dax_measures.md"]
+derived = "reactions.rows / cases.analysable"
+
+# --- seriousness --------------------------------------------------------------
+
+[[figure]]
+id = "cases.serious"
+value = 96574
+population = "analysable"
+gate = 10
+written_as = ["96,574", "96.574"]
+appears_in = ["docs/report_pages.md", "docs/dax_measures.md"]
+sql = """
+{analysable}
+SELECT count(DISTINCT o.primaryid) FROM faers_glp1.outc o JOIN analysable a USING (primaryid)
+"""
+
+[[figure]]
+id = "cases.deaths"
+value = 4159
+population = "analysable"
+gate = 10
+written_as = ["4,159", "4.159"]
+appears_in = ["docs/report_pages.md", "docs/dax_measures.md"]
+sql = """
+{analysable}
+SELECT count(DISTINCT o.primaryid) FROM faers_glp1.outc o JOIN analysable a USING (primaryid)
+WHERE o.outc_cod = 'DE'
+"""
+
+[[figure]]
+id = "cases.serious_share"
+value = 0.300
+tolerance = 0.0005
+population = "analysable"
+gate = 10
+written_as = ["30.0%", "30,0 %"]
+appears_in = ["docs/report_pages.md", "docs/dax_measures.md"]
+derived = "cases.serious / cases.analysable"
+
+[[figure]]
+id = "cases.mortality_share"
+value = 0.0129
+tolerance = 0.00005
+population = "analysable"
+gate = 10
+written_as = ["1.29%", "1,29 %"]
+appears_in = ["docs/report_pages.md", "docs/dax_measures.md"]
+derived = "cases.deaths / cases.analysable"
+
+# --- the product-use headline -------------------------------------------------
+
+[[figure]]
+id = "product_use.clinical"
+value = 266078
+population = "analysable"
+gate = 7
+written_as = ["266,078", "266.078"]
+appears_in = ["docs/dax_measures.md"]
+# Unclassified terms count as clinical -- the declared conservative convention.
+# If this reads 256,478 the Power Query merge left grupo null (transformations 3.8b).
+wrong_if = [
+  { value = 256478, means = "the reaction merge left grupo null; the headline becomes 16.8%" },
+]
+computed = "case_groups:clinica"
+
+[[figure]]
+id = "product_use.error"
+value = 129081
+population = "analysable"
+gate = 7
+written_as = ["129,081", "129.081"]
+appears_in = ["docs/dax_measures.md"]
+computed = "case_groups:error"
+
+[[figure]]
+id = "product_use.both"
+value = 77279
+population = "analysable"
+gate = 7
+written_as = ["77,279", "77.279"]
+appears_in = ["docs/dax_measures.md"]
+computed = "case_groups:ambos"
+
+[[figure]]
+id = "product_use.only"
+value = 51802
+population = "analysable"
+gate = 7
+written_as = ["51,802", "51.802"]
+appears_in = ["docs/report_pages.md", "docs/transformations.md", "docs/dax_measures.md"]
+derived = "product_use.error - product_use.both"
+
+[[figure]]
+id = "product_use.only_share"
+value = 0.161
+tolerance = 0.0005
+population = "analysable"
+gate = 7
+written_as = ["16.1%", "16,1 %"]
+appears_in = ["docs/report_pages.md", "docs/transformations.md", "docs/dax_measures.md"]
+wrong_if = [
+  { value = 0.168, means = "Sin clasificar was not grouped as Reacción clínica" },
+  { value = 0.230, means = "injection-site terms are being counted as product use" },
+]
+derived = "product_use.only / cases.analysable"
+
+[[figure]]
+id = "split.clinical_only"
+value = 188799
+population = "analysable"
+gate = 7
+written_as = ["188,799", "188.799"]
+appears_in = ["docs/transformations.md"]
+computed = "case_groups:solo_clinica"
+
+[[figure]]
+id = "split.noninformative_only"
+value = 4064
+population = "analysable"
+gate = 7
+written_as = ["4,064", "4.064"]
+appears_in = ["docs/transformations.md"]
+computed = "case_groups:solo_noinfo"
+
+# --- the reaction map ---------------------------------------------------------
+
+[[figure]]
+id = "map.terms"
+value = 6116
+population = "none"
+gate = 6
+written_as = ["6,116", "6.116"]
+appears_in = ["docs/transformations.md"]
+file_rows = "data/external/reaction_category_map.csv"
+
+[[figure]]
+id = "map.categories"
+value = 14
+population = "none"
+gate = 6
+written_as = ["14", "fourteen"]
+appears_in = ["docs/transformations.md", "docs/data_model.md"]
+file_distinct = ["data/external/reaction_category_map.csv", "category_es"]
+
+[[figure]]
+id = "map.groups"
+value = 3
+population = "none"
+gate = 6
+written_as = ["3", "three"]
+appears_in = ["docs/transformations.md", "docs/data_model.md"]
+file_distinct = ["data/external/reaction_category_map.csv", "grupo_es"]
+
+[[figure]]
+id = "map.injection_site_rows"
+value = 70766
+population = "analysable"
+gate = 6
+written_as = ["70,766", "70.766"]
+appears_in = ["docs/transformations.md"]
+wrong_if = [
+  { value = 61130, means = "the injection-site rule is still running after the bleeding block" },
+]
+computed = "rows_by_category:Reacción en el punto de inyección"
+
+[[figure]]
+id = "map.systemic_rows"
+value = 173432
+population = "analysable"
+gate = 6
+written_as = ["173,432", "173.432"]
+appears_in = ["docs/transformations.md"]
+wrong_if = [
+  { value = 183068, means = "the seven injection-site terms are still in this category" },
+]
+computed = "rows_by_category:Sistémica y otras"
+
+# --- indication ---------------------------------------------------------------
+
+[[figure]]
+id = "indication.unknown"
+value = 149057
+population = "analysable"
+gate = 8
+written_as = ["149,057", "149.057"]
+appears_in = ["docs/transformations.md"]
+computed = "indication_groups:Indicación desconocida"
+
+[[figure]]
+id = "indication.diabetes"
+value = 76698
+population = "analysable"
+gate = 8
+written_as = ["76,698", "76.698"]
+appears_in = ["docs/transformations.md"]
+wrong_if = [
+  { value = 76648, means = "the rule matches DIABETES, not DIABET: the 50 Diabetic * complications were lost" },
+  { value = 82638, means = "dysglycaemia terms are being counted as diabetes" },
+]
+computed = "indication_groups:Diabetes"
+
+[[figure]]
+id = "indication.weight"
+value = 54858
+population = "analysable"
+gate = 8
+written_as = ["54,858", "54.858"]
+appears_in = ["docs/transformations.md"]
+computed = "indication_groups:Control de peso"
+
+[[figure]]
+id = "indication.dysglycaemia"
+value = 5895
+population = "analysable"
+gate = 8
+written_as = ["5,895", "5.895"]
+appears_in = ["docs/transformations.md"]
+computed = "indication_groups:Disglucemia / prediabetes"
+
+[[figure]]
+id = "indication.other"
+value = 5776
+population = "analysable"
+gate = 8
+written_as = ["5,776", "5.776"]
+appears_in = ["docs/transformations.md"]
+computed = "indication_groups:Otra indicación"
+
+[[figure]]
+id = "indication.unrecorded"
+value = 29660
+population = "analysable"
+gate = 8
+written_as = ["29,660", "29.660"]
+appears_in = ["docs/transformations.md"]
+computed = "indication_groups:Sin indicación registrada"
+
+# --- reporter occupation ------------------------------------------------------
+# Two populations, and they are not interchangeable. This pair is the reason the
+# `population` field exists: an earlier version of the first table was computed
+# before the anti-join and summed to 322,358.
+
+[[figure]]
+id = "occupation.consumer"
+value = 222930
+population = "analysable"
+gate = 10
+written_as = ["222,930", "222.930"]
+appears_in = ["docs/transformations.md"]
+wrong_if = [
+  { value = 223135, means = "computed before the deleted-case anti-join" },
+]
+sql = "{analysable} SELECT count(DISTINCT d.primaryid) FROM faers_glp1.demo d JOIN analysable a USING (primaryid) WHERE d.occp_cod = 'CN'"
+
+[[figure]]
+id = "occupation.consumer_share"
+value = 0.692
+tolerance = 0.0005
+population = "analysable"
+gate = 10
+written_as = ["69.2%", "69,2 %"]
+appears_in = ["docs/transformations.md", "docs/report_pages.md"]
+derived = "occupation.consumer / cases.analysable"
+
+[[figure]]
+id = "occupation.capped_total"
+value = 253841
+population = "capped_2025q4"
+gate = 10
+written_as = ["253,841", "253.841"]
+appears_in = ["docs/transformations.md", "docs/report_pages.md"]
+sql = """
+{analysable}
+SELECT count(DISTINCT d.primaryid) FROM faers_glp1.demo d JOIN analysable a USING (primaryid)
+WHERE d.src_quarter <= '2025q4'
+"""
+
+[[figure]]
+id = "occupation.capped_consumer"
+value = 205289
+population = "capped_2025q4"
+gate = 10
+written_as = ["205,289", "205.289"]
+appears_in = ["docs/transformations.md"]
+sql = """
+{analysable}
+SELECT count(DISTINCT d.primaryid) FROM faers_glp1.demo d JOIN analysable a USING (primaryid)
+WHERE d.src_quarter <= '2025q4' AND d.occp_cod = 'CN'
+"""
+
+[[figure]]
+id = "occupation.capped_consumer_share"
+value = 0.809
+tolerance = 0.0005
+population = "capped_2025q4"
+gate = 10
+written_as = ["80.9%", "80,9 %"]
+appears_in = ["docs/transformations.md", "docs/report_pages.md"]
+derived = "occupation.capped_consumer / occupation.capped_total"
+
+# --- the years ----------------------------------------------------------------
+
+[[figure]]
+id = "year.2021"
+value = 23799
+population = "analysable"
+gate = 10
+written_as = ["23,799", "23.799"]
+appears_in = ["docs/dax_measures.md", "docs/report_pages.md"]
+sql = "{analysable} SELECT count(DISTINCT d.primaryid) FROM faers_glp1.demo d JOIN analysable a USING (primaryid) WHERE substr(d.fda_dt,1,4) = '2021'"
+
+[[figure]]
+id = "year.2025"
+value = 97063
+population = "analysable"
+gate = 10
+written_as = ["97,063", "97.063"]
+appears_in = ["docs/dax_measures.md", "docs/report_pages.md"]
+sql = "{analysable} SELECT count(DISTINCT d.primaryid) FROM faers_glp1.demo d JOIN analysable a USING (primaryid) WHERE substr(d.fda_dt,1,4) = '2025'"
+
+[[figure]]
+id = "year.2026_h1"
+value = 68103
+population = "analysable"
+gate = 10
+written_as = ["68,103", "68.103"]
+appears_in = ["docs/dax_measures.md", "docs/report_pages.md"]
+sql = "{analysable} SELECT count(DISTINCT d.primaryid) FROM faers_glp1.demo d JOIN analysable a USING (primaryid) WHERE substr(d.fda_dt,1,4) = '2026'"
+
+[[figure]]
+id = "year.2025_h1"
+value = 38176
+population = "analysable"
+gate = 10
+written_as = ["38,176", "38.176"]
+appears_in = ["docs/report_pages.md"]
+sql = """
+{analysable}
+SELECT count(DISTINCT d.primaryid) FROM faers_glp1.demo d JOIN analysable a USING (primaryid)
+WHERE substr(d.fda_dt,1,4) = '2025' AND substr(d.fda_dt,5,2)::int <= 6
+"""
+
+[[figure]]
+id = "yoy.2026_h1"
+value = 0.784
+tolerance = 0.0005
+population = "analysable"
+gate = 10
+written_as = ["78.4%", "78,4 %"]
+appears_in = ["docs/report_pages.md"]
+derived = "(year.2026_h1 - year.2025_h1) / year.2025_h1"
+
+# --- signals ------------------------------------------------------------------
+
+[[figure]]
+id = "signal.naion.cases"
+value = 1065
+population = "analysable"
+gate = 11
+written_as = ["1,065", "1.065"]
+appears_in = ["docs/report_pages.md", "docs/dax_measures.md"]
+sql = """
+{analysable}
+SELECT count(DISTINCT r.primaryid) FROM faers_glp1.reac r JOIN analysable a ON a.primaryid = r.primaryid
+WHERE lower(r.pt) IN ('optic ischaemic neuropathy','optic nerve infarction','optic neuropathy')
+"""
+
+[[figure]]
+id = "signal.suicidality.cases"
+value = 1881
+population = "analysable"
+gate = 11
+written_as = ["1,881", "1.881"]
+appears_in = ["docs/dax_measures.md", "docs/report_pages.md"]
+# The signal is a term list that crosses the reaction groups: "Intentional
+# overdose" is classed as a product-use error. Any filter on the reaction group
+# that reaches the measure therefore removes a term with no error anywhere --
+# which is exactly what a page-level filter did on the signals page of the
+# report until it was caught by reconciling the exported PDF against this figure.
+wrong_if = [
+  { value = 1814, means = "a filter on dim_reaccion[grupo] is intersecting the term list: 'Intentional overdose' was dropped" },
+  { value = 1803, means = "the superseded 8-term list" },
+]
+sql = """
+{analysable}
+SELECT count(DISTINCT r.primaryid) FROM faers_glp1.reac r JOIN analysable a ON a.primaryid = r.primaryid
+WHERE lower(r.pt) IN (
+  'suicidal ideation','suicide attempt','intentional overdose','completed suicide',
+  'depression suicidal','self-injurious ideation','intentional self-injury','suicidal behaviour',
+  'suicide threat','suspected suicide','suspected suicide attempt'
+)
+"""
+
+[[figure]]
+id = "signal.naion.rank"
+value = 139
+population = "analysable"
+gate = 13
+written_as = ["139"]
+appears_in = ["docs/report_pages.md"]
+sql = """
+{analysable}
+SELECT rank FROM (
+  SELECT r.pt, row_number() OVER (ORDER BY count(DISTINCT r.primaryid) DESC) AS rank
+  FROM faers_glp1.reac r JOIN analysable a ON a.primaryid = r.primaryid
+  GROUP BY r.pt
+) t WHERE lower(pt) = 'optic ischaemic neuropathy'
+"""
+
+[[figure]]
+id = "terms.distinct"
+value = 8397
+population = "analysable"
+gate = 13
+written_as = ["8,397", "8.397"]
+appears_in = ["docs/report_pages.md"]
+sql = """
+{analysable}
+SELECT count(DISTINCT r.pt) FROM faers_glp1.reac r JOIN analysable a ON a.primaryid = r.primaryid
+"""
+
+[[figure]]
+id = "signal.naion.lead_quarters"
+value = 6
+population = "none"
+gate = 12
+written_as = ["6", "seis", "six"]
+appears_in = ["docs/report_pages.md", "docs/dax_measures.md"]
+# The single most fragile figure in the report, and the one that already drifted
+# once: it was written as eight before the a >= 5 threshold was chosen.
+wrong_if = [
+  { value = 8, means = "the a >= 3 threshold was quoted; its crossing is a = 4 and does not survive scrutiny" },
+  { value = 3, means = "the a >= 10 threshold was quoted" },
+  { value = 2, means = "the a >= 20 threshold was quoted" },
+]
+quarters_between = ["2023Q3", "prac.review_started"]
+
+# --- disproportionality baselines ---------------------------------------------
+# The median ROR over the 11 *classified* clinical categories. Excluding
+# `Sin clasificar` is not cosmetic: including it moves every one of these and
+# turns the published 5.85 into 5.75.
+
+[[figure]]
+id = "baseline.semaglutida"
+value = 1.99
+tolerance = 0.005
+population = "analysable"
+gate = 12
+written_as = ["1.99", "1,99"]
+appears_in = ["docs/dax_measures.md", "docs/report_pages.md"]
+wrong_if = [
+  { value = 2.02, means = "Sin clasificar is being counted as a clinical category" },
+]
+computed = "ror_baseline:Semaglutida"
+
+[[figure]]
+id = "baseline.liraglutida"
+value = 1.80
+tolerance = 0.005
+population = "analysable"
+gate = 12
+written_as = ["1.80", "1,80"]
+appears_in = ["docs/dax_measures.md", "docs/report_pages.md"]
+wrong_if = [
+  { value = 1.97, means = "Sin clasificar is being counted as a clinical category" },
+]
+computed = "ror_baseline:Liraglutida"
+
+[[figure]]
+id = "baseline.tirzepatida"
+value = 0.46
+tolerance = 0.005
+population = "analysable"
+gate = 12
+written_as = ["0.46", "0,46"]
+appears_in = ["docs/dax_measures.md", "docs/report_pages.md"]
+computed = "ror_baseline:Tirzepatida"
+
+[[figure]]
+id = "baseline.dulaglutida"
+value = 0.95
+tolerance = 0.005
+population = "analysable"
+gate = 12
+written_as = ["0.95", "0,95"]
+appears_in = ["docs/dax_measures.md", "docs/report_pages.md"]
+computed = "ror_baseline:Dulaglutida"
+
+[[figure]]
+id = "baseline.exenatida"
+value = 1.00
+tolerance = 0.005
+population = "analysable"
+gate = 12
+written_as = ["1.00", "1,00"]
+appears_in = ["docs/dax_measures.md", "docs/report_pages.md"]
+computed = "ror_baseline:Exenatida"
+
+[[figure]]
+id = "ror.raw.naion.semaglutida"
+value = 11.63
+tolerance = 0.02
+population = "analysable"
+gate = 12
+written_as = ["11.63", "11,63"]
+appears_in = ["docs/report_pages.md", "docs/dax_measures.md"]
+computed = "ror_signal:NAION|Semaglutida"
+
+[[figure]]
+id = "ror.relativo.naion.semaglutida"
+value = 5.85
+tolerance = 0.02
+population = "analysable"
+gate = 12
+written_as = ["5.85", "5,85"]
+appears_in = ["docs/report_pages.md", "docs/dax_measures.md"]
+wrong_if = [
+  { value = 5.75, means = "the baseline included Sin clasificar" },
+  { value = 1.00, means = "REMOVEFILTERS is missing; the median was taken inside the visual filter" },
+]
+derived = "ror.raw.naion.semaglutida / baseline.semaglutida"
+
+[[figure]]
+id = "sensitivity.rows"
+value = 4
+population = "none"
+gate = 12
+written_as = ["4", "cuatro"]
+appears_in = ["docs/report_pages.md", "docs/dax_measures.md"]
+# The four threshold crossings, imported into the model as dim_sensibilidad.
+# Every row was recomputed against the database before the file was written.
+file_rows = "data/external/deteccion_sensibilidad.csv"
