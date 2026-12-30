@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import csv
 import re
+import shutil
 import zipfile
 from collections.abc import Iterable, Mapping
 from pathlib import Path
@@ -79,7 +80,17 @@ def update_manifest(out_dir: Path, rows: Iterable[Mapping[str, object]]) -> Path
                 merged[existing["quarter"]] = dict(existing)
 
     for row in rows:
-        merged[str(row["quarter"])] = dict(row)
+        quarter = str(row["quarter"])
+        # A re-run that finds the quarter already on disk knows nothing about
+        # where it came from. Letting that row replace the earlier one would
+        # blank the URL -- the one thing this file exists to record.
+        if (
+            row.get("status") == "already extracted"
+            and quarter in merged
+            and merged[quarter].get("url")
+        ):
+            continue
+        merged[quarter] = dict(row)
 
     with manifest_path.open("w", newline="", encoding="utf-8") as handle:
         # csv defaults to \r\n. This file is committed, so CRLF would leave the
@@ -117,6 +128,12 @@ def download(url: str, dest: Path) -> bool:
 def fetch_quarter(year: int, q: int, out_dir: Path, keep_zip: bool) -> ManifestRow:
     label = f"{year}q{q}"
     target_dir = out_dir / label
+    # Extraction goes to a sibling and is renamed once complete. A directory
+    # under the quarter's final name is the only thing the next run trusts, so
+    # it must never exist half-written: an interrupted extractall() used to
+    # leave a partial directory that the next run reported as "already
+    # extracted" and loaded as a truncated quarter.
+    partial_dir = out_dir / f"{label}.partial"
     zip_path = out_dir / f"faers_ascii_{label}.zip"
     row: ManifestRow = {
         "quarter": label,
@@ -125,6 +142,10 @@ def fetch_quarter(year: int, q: int, out_dir: Path, keep_zip: bool) -> ManifestR
         "files": 0,
         "status": "",
     }
+
+    if partial_dir.exists():
+        print(f"[{label}] removing an interrupted extraction")
+        shutil.rmtree(partial_dir)
 
     if target_dir.exists() and any(target_dir.rglob("*.txt")):
         row["files"] = len(list(target_dir.rglob("*.txt")))
@@ -148,11 +169,18 @@ def fetch_quarter(year: int, q: int, out_dir: Path, keep_zip: bool) -> ManifestR
         with zipfile.ZipFile(zip_path) as archive:
             if archive.testzip() is not None:
                 raise zipfile.BadZipFile("CRC check failed")
-            archive.extractall(target_dir)
+            archive.extractall(partial_dir)
     except zipfile.BadZipFile as error:
+        shutil.rmtree(partial_dir, ignore_errors=True)
         row["status"] = f"corrupt zip: {error}"
         print(f"[{label}] CORRUPT: {error}")
         return row
+
+    if target_dir.exists():
+        # Only reachable with no .txt inside (see the check above): an empty
+        # leftover, safe to replace.
+        shutil.rmtree(target_dir)
+    partial_dir.rename(target_dir)
 
     row["files"] = len(list(target_dir.rglob("*.txt")))
     row["status"] = "ok"

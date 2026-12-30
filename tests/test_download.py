@@ -4,12 +4,15 @@ from __future__ import annotations
 
 import argparse
 import csv
+import zipfile
 
 import pytest
 
+from faers_glp1 import download as download_module
 from faers_glp1.download import (
     build_parser,
     candidate_urls,
+    fetch_quarter,
     parse_quarter,
     quarter_range,
     update_manifest,
@@ -100,6 +103,79 @@ def test_manifest_uses_lf_line_endings(tmp_path):
     update_manifest(tmp_path, [_row("2021q1")])
     raw = (tmp_path / "_download_manifest.csv").read_bytes()
     assert b"\r\n" not in raw
+
+
+def test_manifest_keeps_the_url_when_a_rerun_finds_the_quarter_on_disk(tmp_path):
+    """Regression: an "already extracted" row used to overwrite the URL with ''."""
+    update_manifest(tmp_path, [_row("2021q1", status="ok")])
+    update_manifest(
+        tmp_path,
+        [
+            {
+                "quarter": "2021q1",
+                "url": "",
+                "zip_bytes": 0,
+                "files": 8,
+                "status": "already extracted",
+            }
+        ],
+    )
+
+    rows = _rows(tmp_path / "_download_manifest.csv")
+    assert rows[0]["url"] == "https://example.invalid/2021q1.zip"
+    assert rows[0]["status"] == "ok"
+
+
+# --- extraction is all-or-nothing --------------------------------------------
+
+
+def _fake_download(payload):
+    def fake(url, dest):
+        with zipfile.ZipFile(dest, "w") as archive:
+            for name, text in payload.items():
+                archive.writestr(name, text)
+        return True
+
+    return fake
+
+
+def test_extraction_lands_under_the_final_name_only_when_complete(tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        download_module, "download", _fake_download({"ASCII/DEMO21Q1.txt": "a$b\n1$2\n"})
+    )
+    row = fetch_quarter(2021, 1, tmp_path, keep_zip=False)
+
+    assert row["status"] == "ok"
+    assert row["files"] == 1
+    assert (tmp_path / "2021q1" / "ASCII" / "DEMO21Q1.txt").exists()
+    assert not (tmp_path / "2021q1.partial").exists()
+
+
+def test_interrupted_extraction_is_not_mistaken_for_a_finished_quarter(tmp_path, monkeypatch):
+    """Regression: a half-written directory used to be reported "already extracted"."""
+    monkeypatch.setattr(
+        download_module, "download", _fake_download({"ASCII/DEMO21Q1.txt": "a$b\n1$2\n"})
+    )
+
+    def interrupted(self, path=None, members=None, pwd=None):
+        (path / "ASCII").mkdir(parents=True)
+        (path / "ASCII" / "DEMO21Q1.txt").write_text("a$b\n", encoding="latin-1")
+        raise KeyboardInterrupt
+
+    with monkeypatch.context() as patched:
+        patched.setattr(zipfile.ZipFile, "extractall", interrupted)
+        with pytest.raises(KeyboardInterrupt):
+            fetch_quarter(2021, 1, tmp_path, keep_zip=True)
+
+    assert not (tmp_path / "2021q1").exists(), "nothing may exist under the final name"
+    assert (tmp_path / "2021q1.partial").exists()
+
+    row = fetch_quarter(2021, 1, tmp_path, keep_zip=False)
+    assert row["status"] == "ok", "the next run must extract again, not trust the leftover"
+    assert not (tmp_path / "2021q1.partial").exists()
+    assert (tmp_path / "2021q1" / "ASCII" / "DEMO21Q1.txt").read_text(encoding="latin-1") == (
+        "a$b\n1$2\n"
+    )
 
 
 # --- frozen CLI contract -----------------------------------------------------

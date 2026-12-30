@@ -38,6 +38,20 @@ TABLE_PREFIXES = {
 DELETED_TABLE = "deleted_cases"
 LAYOUT_LOG = "_layout_log"
 
+
+def stale_tables(incoming: set[str]) -> list[str]:
+    """Staging tables this run brings no file for, and must therefore drop.
+
+    Staging holds one quarter at a time, but only the tables being reloaded
+    were ever dropped. A quarter shipping without one of its files -- the
+    deleted-case list is the likely one -- would leave the previous quarter's
+    table in place, and sql/03 appends whatever it finds there: the previous
+    quarter's rows, a second time, under this quarter's run.
+    """
+    known = set(TABLE_PREFIXES.values()) | {DELETED_TABLE}
+    return sorted(known - incoming)
+
+
 # The quarterly "deleted cases" file is the one extract with no header row: its
 # first line is a single space, followed by one case id per line. Feeding it
 # through the normal header path names the column "unnamed", which makes the
@@ -209,6 +223,9 @@ def load(files: dict[str, list[Path]], union: dict[str, list[str]], schema: str,
                 " signature text not null, loaded_at timestamptz default now(),"
                 " PRIMARY KEY (table_name, src_quarter))"
             )
+
+            for stale in stale_tables(set(files)):
+                cur.execute(f'DROP TABLE IF EXISTS "{schema}"."{stale}"')
 
             for table, paths in sorted(files.items()):
                 columns = union[table]

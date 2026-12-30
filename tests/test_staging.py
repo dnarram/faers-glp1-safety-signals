@@ -17,6 +17,7 @@ from faers_glp1.staging import (
     quarter_of,
     read_header,
     sanitize,
+    stale_tables,
 )
 
 
@@ -225,3 +226,17 @@ def test_cli_accepts_documented_flags():
     assert args.schema == "faers_raw"
     assert args.dsn == "postgresql://x"
     assert args.dry_run is True
+
+
+# --- staging holds one quarter: nothing from the previous one may survive -----
+
+
+def test_a_quarter_without_a_deleted_file_drops_the_previous_one():
+    """sql/03 appends whatever deleted_cases it finds in staging."""
+    incoming = {"demo", "drug", "reac", "outc", "indi", "ther", "rpsr"}
+    assert stale_tables(incoming) == ["deleted_cases"]
+
+
+def test_a_complete_quarter_drops_nothing_extra():
+    incoming = {"demo", "drug", "reac", "outc", "indi", "ther", "rpsr", "deleted_cases"}
+    assert stale_tables(incoming) == []
