@@ -1,7 +1,7 @@
 # --- Data -------------------------------------------------------------------
 # Raw FAERS extracts run to hundreds of MB per quarter and are never versioned.
-# The download manifest is the one exception: it is the provenance evidence the
-# assignment asks for ("indicación de la URL/API de origen").
+# The download manifest is the one exception: it is the provenance record, the
+# exact URL each quarter came from.
 #
 # Note the trailing /* : git does not descend into an excluded *directory*, so
 # `data/raw/` followed by a negation would silently keep the manifest ignored.
@@ -13,17 +13,17 @@ data/curated/
 # data/external/ is deliberately NOT ignored: small, hand-curated enrichment
 # files that are a second data origin for the report.
 
-# --- Deliverables -----------------------------------------------------------
-deliverables/
+# --- Report -----------------------------------------------------------------
+# The published report lives in report/. Any other .pbix is a working copy.
 *.pbix
+!report/*.pbix
 
-# --- Personal runbooks ------------------------------------------------------
-# Step-by-step operating notes for the Power BI phase. Kept in the project
-# folder for convenience, never published: they carry the deliverable filename,
-# local paths and a first-person tone that do not belong in a public repo. The
-# reproducibility evidence they contain -- the verification gates and their
-# correspondence with the SQL figures -- lives in docs/transformations.md.
-runbooks/
+# Local working area: submission package, working copies and notes.
+deliverables/
+
+# Brand source assets are not redistributed; the Power BI theme built on them is.
+brand/*
+!brand/DNR_PowerBI_Theme.json
 
 # --- Runtime ----------------------------------------------------------------
 logs/
